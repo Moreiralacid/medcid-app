@@ -207,55 +207,51 @@ export async function createStudyPlan(
   endsOn: string,
   drafts: PlannedDraft[],
 ): Promise<{ plan: StudyPlan; items: StudyPlanItem[] }> {
-  const { error: archiveError } = await supabase
-    .from('study_plans')
-    .update({ status: 'archived' })
-    .eq('user_id', userId)
-    .eq('status', 'active')
-
-  if (archiveError) throw archiveError
-
-  const { data: planData, error: planError } = await supabase
-    .from('study_plans')
-    .insert({
-      user_id: userId,
-      starts_on: startsOn,
-      ends_on: endsOn,
-      status: 'active',
-    })
-    .select('id,user_id,starts_on,ends_on,status,created_at,updated_at')
-    .single()
-
-  if (planError) throw planError
-
-  const plan = planData as StudyPlan
-  const payload = drafts.map((draft) => ({
-    user_id: userId,
-    plan_id: plan.id,
+  // A single PostgreSQL RPC archives the prior plan and inserts the new one
+  // atomically. Any invalid item rolls the entire operation back.
+  const itemsPayload = drafts.map((draft) => ({
     subject_id: draft.subjectId,
     topic_id: draft.topicId,
     scheduled_for: draft.scheduledFor,
     kind: draft.kind,
     minutes: draft.minutes,
-    status: 'pending',
   }))
 
-  const { data: itemData, error: itemError } = await supabase
-    .from('study_plan_items')
-    .insert(payload)
-    .select('id,user_id,plan_id,subject_id,topic_id,scheduled_for,kind,minutes,status,completed_at,created_at')
+  const { data: planId, error: rpcError } = await supabase.rpc(
+    'replace_active_study_plan',
+    {
+      p_starts_on: startsOn,
+      p_ends_on: endsOn,
+      p_items: itemsPayload,
+    },
+  )
 
-  if (itemError) {
-    await supabase
-      .from('study_plans')
-      .delete()
-      .eq('user_id', userId)
-      .eq('id', plan.id)
-    throw itemError
+  if (rpcError) throw rpcError
+  if (typeof planId !== 'string') {
+    throw new Error('O banco não retornou o identificador do novo plano.')
   }
 
+  const [{ data: planData, error: planError }, { data: itemData, error: itemError }] =
+    await Promise.all([
+      supabase
+        .from('study_plans')
+        .select('id,user_id,starts_on,ends_on,status,created_at,updated_at')
+        .eq('user_id', userId)
+        .eq('id', planId)
+        .single(),
+      supabase
+        .from('study_plan_items')
+        .select('id,user_id,plan_id,subject_id,topic_id,scheduled_for,kind,minutes,status,completed_at,created_at')
+        .eq('user_id', userId)
+        .eq('plan_id', planId)
+        .order('scheduled_for', { ascending: true }),
+    ])
+
+  if (planError) throw planError
+  if (itemError) throw itemError
+
   return {
-    plan,
+    plan: planData as StudyPlan,
     items: (itemData ?? []) as StudyPlanItem[],
   }
 }
