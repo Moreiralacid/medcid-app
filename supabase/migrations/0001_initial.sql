@@ -116,7 +116,7 @@ create table public.question_logs (
     on delete cascade,
   foreign key (topic_id, user_id)
     references public.topics(id, user_id)
-    on delete set null
+    on delete cascade
 );
 
 create table public.subscriptions (
