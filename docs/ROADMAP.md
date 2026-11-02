@@ -39,6 +39,12 @@
 - [ ] teste end-to-end com backend real
 
 ## Sprint 2 — Beta
+- [x] landing comercial com simulador interativo
+- [x] rota de apresentação do beta e checklist de elegibilidade
+- [x] roteamento /, /beta e /app
+- [x] roteirização de recrutamento e aviso de inscrições fechadas
+- [ ] publicar a landing em domínio próprio
+- [ ] configurar formulário de interesse seguro
 - [ ] analytics consultável
 - [ ] coorte de 30–50 estudantes
 - [ ] medir ativação
