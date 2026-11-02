@@ -785,6 +785,7 @@ export default function Dashboard({ user, onSignOut }: Props) {
         exams,
         topics,
         reviews,
+        questionLogs,
         startDate: start,
         dailyMinutes: 90,
       })
