@@ -205,6 +205,14 @@ export async function createStudyPlan(
   endsOn: string,
   drafts: PlannedDraft[],
 ): Promise<{ plan: StudyPlan; items: StudyPlanItem[] }> {
+  const { error: archiveError } = await supabase
+    .from('study_plans')
+    .update({ status: 'archived' })
+    .eq('user_id', userId)
+    .eq('status', 'active')
+
+  if (archiveError) throw archiveError
+
   const { data: planData, error: planError } = await supabase
     .from('study_plans')
     .insert({
@@ -275,4 +283,43 @@ export async function listActivePlanItems(
 
   if (error) throw error
   return (data ?? []) as StudyPlanItem[]
+}
+
+
+export async function completePlanItem(
+  userId: string,
+  itemId: string,
+): Promise<StudyPlanItem> {
+  const { data, error } = await supabase
+    .from('study_plan_items')
+    .update({
+      status: 'completed',
+      completed_at: new Date().toISOString(),
+    })
+    .eq('user_id', userId)
+    .eq('id', itemId)
+    .select('id,user_id,plan_id,subject_id,topic_id,scheduled_for,kind,minutes,status,completed_at,created_at')
+    .single()
+
+  if (error) throw error
+  return data as StudyPlanItem
+}
+
+export async function trackProductEvent(
+  userId: string,
+  eventName: string,
+  properties: Record<string, string | number | boolean | null> = {},
+): Promise<void> {
+  const { error } = await supabase
+    .from('product_events')
+    .insert({
+      user_id: userId,
+      event_name: eventName,
+      properties,
+    })
+
+  if (error) {
+    // Analytics must never block the core study flow.
+    console.warn('MEDCID analytics event failed', eventName, error.message)
+  }
 }
