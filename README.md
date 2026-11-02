@@ -47,7 +47,7 @@ Veja:
 
 ## Rotas
 
-- `/` — landing page comercial pública, com simulador interativo e **sem coleta de dados pessoais**.
+- `/` — landing page pública com simulador interativo, sem formulário de cadastro nem envio das escolhas do simulador; a hospedagem pode gerar logs técnicos.
 - `/beta` — informações e critérios do beta. Sem inscrição real enquanto `VITE_BETA_FORM_URL` estiver vazio.
 - `/app` — aplicativo autenticado, dependente do Supabase real.
 
@@ -63,6 +63,7 @@ Para publicar **somente a landing**:
 3. Output directory: `dist`.
 4. Deixar as variáveis Supabase vazias até o backend estar validado.
 5. Manter `VITE_BETA_FORM_URL` vazio até o formulário ter aviso de privacidade e ser testado.
+6. Antes de habilitar `/app` externamente, restringir cadastro do Supabase Auth a convites autorizados; não confiar apenas no frontend.
 
 Para liberar inscrições:
 - configurar `VITE_BETA_FORM_URL` com URL HTTPS de um formulário realmente disponível;
