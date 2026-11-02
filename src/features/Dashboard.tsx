@@ -201,6 +201,39 @@ export default function Dashboard({ user, onSignOut }: Props) {
     return map
   }, [reviews, topicById])
 
+  const questionStatsBySubject = useMemo(() => {
+    const map = new Map<string, { total: number; correct: number; rate: number }>()
+
+    for (const log of questionLogs) {
+      const current = map.get(log.subject_id) ?? { total: 0, correct: 0, rate: 0 }
+      current.total += log.total
+      current.correct += log.correct
+      current.rate = current.total
+        ? (current.correct / current.total) * 100
+        : 0
+      map.set(log.subject_id, current)
+    }
+
+    return map
+  }, [questionLogs])
+
+  const questionStatsByTopic = useMemo(() => {
+    const map = new Map<string, { total: number; correct: number; rate: number }>()
+
+    for (const log of questionLogs) {
+      if (!log.topic_id) continue
+      const current = map.get(log.topic_id) ?? { total: 0, correct: 0, rate: 0 }
+      current.total += log.total
+      current.correct += log.correct
+      current.rate = current.total
+        ? (current.correct / current.total) * 100
+        : 0
+      map.set(log.topic_id, current)
+    }
+
+    return map
+  }, [questionLogs])
+
   const priorities = useMemo(
     () =>
       rankPriorities(
@@ -209,9 +242,17 @@ export default function Dashboard({ user, onSignOut }: Props) {
           exam: nextExamBySubject.get(subject.id),
           topics: topicsBySubject.get(subject.id) ?? [],
           overdueReviews: overdueReviewsBySubject.get(subject.id) ?? 0,
+          questionAccuracy:
+            questionStatsBySubject.get(subject.id)?.rate ?? null,
         })),
       ),
-    [subjects, nextExamBySubject, topicsBySubject, overdueReviewsBySubject],
+    [
+      subjects,
+      nextExamBySubject,
+      topicsBySubject,
+      overdueReviewsBySubject,
+      questionStatsBySubject,
+    ],
   )
 
   const topRecommendation = useMemo(() => {
@@ -221,6 +262,15 @@ export default function Dashboard({ user, onSignOut }: Props) {
     const candidateTopics = (topicsBySubject.get(top.subjectId) ?? [])
       .filter((topic) => topic.status !== 'done' && topic.status !== 'archived')
       .sort((a, b) => {
+        const aRate = questionStatsByTopic.get(a.id)?.rate ?? null
+        const bRate = questionStatsByTopic.get(b.id)?.rate ?? null
+
+        if (aRate !== null || bRate !== null) {
+          const aWeak = aRate === null ? 50 : 100 - aRate
+          const bWeak = bRate === null ? 50 : 100 - bRate
+          if (aWeak !== bWeak) return bWeak - aWeak
+        }
+
         if (a.mastery !== b.mastery) return a.mastery - b.mastery
         return b.difficulty - a.difficulty
       })
@@ -229,7 +279,7 @@ export default function Dashboard({ user, onSignOut }: Props) {
       priority: top,
       topic: candidateTopics[0] ?? null,
     }
-  }, [priorities, topicsBySubject])
+  }, [priorities, topicsBySubject, questionStatsByTopic])
 
   const todayPlan = useMemo(
     () => planItems.filter((item) => item.scheduled_for === todayIso()),
@@ -385,6 +435,222 @@ export default function Dashboard({ user, onSignOut }: Props) {
           ? error.message
           : 'Não foi possível concluir a tarefa.',
       )
+    }
+  }
+
+  async function submitQuestionLog(event: FormEvent) {
+    event.preventDefault()
+
+    const total = Number(questionTotal)
+    const correct = Number(questionCorrect)
+
+    if (!questionSubjectId || !questionDate || !Number.isInteger(total) || total <= 0) {
+      setNotice('Informe disciplina, data e um total válido de questões.')
+      return
+    }
+
+    if (!Number.isInteger(correct) || correct < 0 || correct > total) {
+      setNotice('Os acertos precisam estar entre 0 e o total de questões.')
+      return
+    }
+
+    try {
+      const created = await createQuestionLog(
+        user.id,
+        questionSubjectId,
+        questionTopicId || null,
+        questionDate,
+        total,
+        correct,
+      )
+
+      setQuestionLogs((current) => [created, ...current])
+      setQuestionCorrect('')
+      void trackProductEvent(user.id, 'question_session_logged', {
+        total,
+        correct,
+      })
+      setNotice('Sessão de questões registrada.')
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível registrar a sessão.',
+      )
+    }
+  }
+
+  async function removeQuestionLog(id: string) {
+    if (!window.confirm('Excluir esta sessão de questões?')) return
+
+    try {
+      await deleteQuestionLog(user.id, id)
+      setQuestionLogs((current) => current.filter((item) => item.id !== id))
+      setNotice('Sessão de questões excluída.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Falha ao excluir.')
+    }
+  }
+
+  async function editSubjectQuick(subject: Subject) {
+    const name = window.prompt('Nome da disciplina:', subject.name)
+    if (name === null) return
+
+    const weightRaw = window.prompt(
+      'Peso/prioridade da disciplina (1–10):',
+      String(subject.priority_weight),
+    )
+    if (weightRaw === null) return
+
+    const weight = Number(weightRaw)
+    if (!name.trim() || !Number.isInteger(weight) || weight < 1 || weight > 10) {
+      setNotice('Nome ou peso inválido.')
+      return
+    }
+
+    try {
+      const updated = await updateSubject(user.id, subject.id, {
+        name,
+        priority_weight: weight,
+      })
+      setSubjects((current) =>
+        current.map((item) => item.id === subject.id ? updated : item),
+      )
+      setNotice('Disciplina atualizada.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Falha ao editar.')
+    }
+  }
+
+  async function removeSubject(subject: Subject) {
+    const ok = window.confirm(
+      `Excluir "${subject.name}"? Isso também apaga assuntos, provas, revisões e sessões vinculadas.`,
+    )
+    if (!ok) return
+
+    try {
+      await deleteSubject(user.id, subject.id)
+      await reload()
+      setNotice('Disciplina e dados vinculados excluídos.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Falha ao excluir.')
+    }
+  }
+
+  async function editExamQuick(exam: Exam) {
+    const title = window.prompt('Nome da avaliação:', exam.title)
+    if (title === null) return
+    const examDateValue = window.prompt(
+      'Data da avaliação (AAAA-MM-DD):',
+      exam.exam_date,
+    )
+    if (examDateValue === null) return
+
+    if (!title.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(examDateValue)) {
+      setNotice('Título ou data inválida.')
+      return
+    }
+
+    try {
+      const updated = await updateExam(user.id, exam.id, {
+        title,
+        exam_date: examDateValue,
+      })
+      setExams((current) =>
+        current
+          .map((item) => item.id === exam.id ? updated : item)
+          .sort((a, b) => a.exam_date.localeCompare(b.exam_date)),
+      )
+      setNotice('Avaliação atualizada.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Falha ao editar.')
+    }
+  }
+
+  async function removeExam(exam: Exam) {
+    if (!window.confirm(`Excluir a avaliação "${exam.title}"?`)) return
+
+    try {
+      await deleteExam(user.id, exam.id)
+      setExams((current) => current.filter((item) => item.id !== exam.id))
+      setNotice('Avaliação excluída.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Falha ao excluir.')
+    }
+  }
+
+  async function editTopicQuick(topic: Topic) {
+    const name = window.prompt('Nome do assunto:', topic.name)
+    if (name === null) return
+
+    const difficultyRaw = window.prompt(
+      'Dificuldade (1–5):',
+      String(topic.difficulty),
+    )
+    if (difficultyRaw === null) return
+
+    const masteryRaw = window.prompt(
+      'Domínio atual (1–5):',
+      String(topic.mastery),
+    )
+    if (masteryRaw === null) return
+
+    const difficulty = Number(difficultyRaw)
+    const mastery = Number(masteryRaw)
+
+    if (
+      !name.trim() ||
+      !Number.isInteger(difficulty) ||
+      difficulty < 1 ||
+      difficulty > 5 ||
+      !Number.isInteger(mastery) ||
+      mastery < 1 ||
+      mastery > 5
+    ) {
+      setNotice('Dados do assunto inválidos.')
+      return
+    }
+
+    try {
+      const updated = await updateTopic(user.id, topic.id, {
+        name,
+        difficulty,
+        mastery,
+        status: topic.status,
+      })
+      setTopics((current) =>
+        current.map((item) => item.id === topic.id ? updated : item),
+      )
+      setNotice('Assunto atualizado.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Falha ao editar.')
+    }
+  }
+
+  async function removeTopic(topic: Topic) {
+    const ok = window.confirm(
+      `Excluir "${topic.name}"? Revisões e sessões vinculadas também serão removidas.`,
+    )
+    if (!ok) return
+
+    try {
+      await deleteTopic(user.id, topic.id)
+      await reload()
+      setNotice('Assunto e dados vinculados excluídos.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Falha ao excluir.')
+    }
+  }
+
+  async function removeReview(review: Review) {
+    if (!window.confirm('Excluir esta revisão?')) return
+
+    try {
+      await deleteReview(user.id, review.id)
+      setReviews((current) => current.filter((item) => item.id !== review.id))
+      setNotice('Revisão excluída.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Falha ao excluir.')
     }
   }
 
