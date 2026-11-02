@@ -1,17 +1,7 @@
 import type { PriorityInput, PriorityResult } from '../types/domain'
+import { calendarDaysUntil } from './date'
 
-const DAY_MS = 86_400_000
-
-function dateOnly(date: Date): Date {
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate())
-}
-
-export function daysUntil(dateIso: string, now = new Date()): number {
-  const target = new Date(`${dateIso}T00:00:00`)
-  return Math.ceil(
-    (dateOnly(target).getTime() - dateOnly(now).getTime()) / DAY_MS,
-  )
-}
+export const daysUntil = calendarDaysUntil
 
 function urgencyScore(days: number | null): number {
   if (days === null) return 3
