@@ -1,4 +1,5 @@
 import { rankPriorities } from './priority'
+import { addDaysLocal as addDays } from './date'
 import type { Exam, PlannedDraft, Review, Subject, Topic } from '../types/domain'
 
 type PlannerInput = {
@@ -8,12 +9,6 @@ type PlannerInput = {
   reviews: Review[]
   startDate: string
   dailyMinutes?: number
-}
-
-function addDays(dateIso: string, days: number): string {
-  const date = new Date(`${dateIso}T12:00:00`)
-  date.setDate(date.getDate() + days)
-  return date.toISOString().slice(0, 10)
 }
 
 export function buildWeeklyPlan({
