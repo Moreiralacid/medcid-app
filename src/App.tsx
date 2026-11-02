@@ -35,6 +35,7 @@ export default function App() {
       email: normalizedEmail,
       options: {
         emailRedirectTo: `${window.location.origin}/app`,
+        shouldCreateUser: false,
       },
     })
 
