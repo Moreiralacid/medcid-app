@@ -28,6 +28,11 @@ import {
   updateSubject,
   updateTopic,
 } from '../lib/academic'
+import {
+  buildAccountExport,
+  downloadJsonExport,
+  requestAccountDeletion,
+} from '../lib/account'
 import { buildWeeklyPlan } from '../lib/planner'
 import { importLegacyBackup } from '../lib/legacyImport'
 import {
@@ -737,6 +742,45 @@ export default function Dashboard({ user, onSignOut }: Props) {
     }
   }
 
+  async function exportAccountData() {
+    try {
+      const payload = await buildAccountExport(user.id)
+      downloadJsonExport(payload)
+      void trackProductEvent(user.id, 'account_exported')
+      setNotice('Exportação criada no seu dispositivo.')
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível exportar os dados.',
+      )
+    }
+  }
+
+  async function deleteMyAccount() {
+    const first = window.confirm(
+      'Excluir sua conta MEDCID? Seus dados acadêmicos vinculados serão removidos. Esta ação não pode ser desfeita.',
+    )
+    if (!first) return
+
+    const typed = window.prompt('Para confirmar, digite EXCLUIR')
+    if (typed !== 'EXCLUIR') {
+      setNotice('Exclusão cancelada.')
+      return
+    }
+
+    try {
+      await requestAccountDeletion()
+      await onSignOut()
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : 'A exclusão não pôde ser concluída.',
+      )
+    }
+  }
+
   async function generatePlan() {
     if (!subjects.length) {
       setNotice('Cadastre pelo menos uma disciplina.')
@@ -1392,7 +1436,42 @@ export default function Dashboard({ user, onSignOut }: Props) {
 
         <div className="panel">
           <div className="panel-heading">
-            <span className="eyebrow">09 · MIGRAÇÃO</span>
+            <span className="eyebrow">09 · CONTA E DADOS</span>
+            <h2>Você controla seus dados</h2>
+          </div>
+
+          <p>
+            Exporte uma cópia dos principais dados acadêmicos da sua conta ou
+            solicite a exclusão autenticada da conta.
+          </p>
+
+          <div className="account-actions">
+            <button
+              type="button"
+              className="secondary"
+              onClick={exportAccountData}
+            >
+              Exportar meus dados
+            </button>
+
+            <button
+              type="button"
+              className="danger-button account-danger"
+              onClick={deleteMyAccount}
+            >
+              Excluir minha conta
+            </button>
+          </div>
+
+          <small className="account-note">
+            A exclusão definitiva exige que a função server-side esteja
+            implantada no backend de produção.
+          </small>
+        </div>
+
+        <div className="panel">
+          <div className="panel-heading">
+            <span className="eyebrow">10 · MIGRAÇÃO</span>
             <h2>Trazer seu MEDCID antigo</h2>
           </div>
 
