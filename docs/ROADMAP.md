@@ -29,8 +29,13 @@
 - [x] concluir tarefas do plano
 - [x] importador do backup legado
 - [x] eventos mínimos de produto
-- [ ] registrar sessões de questões pela interface nova
-- [ ] edição/exclusão de entidades
+- [x] registrar sessões de questões pela interface nova
+- [x] incorporar desempenho em questões ao motor de prioridade
+- [x] edição/exclusão de entidades
+- [x] Free/Pro modelado sem paywall no beta
+- [x] exportação de dados da conta preparada
+- [x] função de exclusão de conta preparada
+- [ ] implantar função de exclusão no backend real
 - [ ] teste end-to-end com backend real
 
 ## Sprint 2 — Beta
