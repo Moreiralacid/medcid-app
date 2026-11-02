@@ -1,12 +1,13 @@
 import { rankPriorities } from './priority'
 import { addDaysLocal as addDays } from './date'
-import type { Exam, PlannedDraft, Review, Subject, Topic } from '../types/domain'
+import type { Exam, PlannedDraft, QuestionLog, Review, Subject, Topic } from '../types/domain'
 
 type PlannerInput = {
   subjects: Subject[]
   exams: Exam[]
   topics: Topic[]
   reviews: Review[]
+  questionLogs?: QuestionLog[]
   startDate: string
   dailyMinutes?: number
 }
@@ -16,6 +17,7 @@ export function buildWeeklyPlan({
   exams,
   topics,
   reviews,
+  questionLogs = [],
   startDate,
   dailyMinutes = 90,
 }: PlannerInput): PlannedDraft[] {
@@ -51,12 +53,24 @@ export function buildWeeklyPlan({
     )
   }
 
+  const questionStats = new Map<string, { correct: number; total: number }>()
+  for (const log of questionLogs) {
+    const stats = questionStats.get(log.subject_id) ?? { correct: 0, total: 0 }
+    stats.correct += log.correct
+    stats.total += log.total
+    questionStats.set(log.subject_id, stats)
+  }
+
   const priorities = rankPriorities(
     subjects.map((subject) => ({
       subject,
       exam: nextExamBySubject.get(subject.id),
       topics: topicsBySubject.get(subject.id) ?? [],
       overdueReviews: overdueBySubject.get(subject.id) ?? 0,
+      questionAccuracy: questionStats.has(subject.id)
+        ? (100 * questionStats.get(subject.id)!.correct) /
+          questionStats.get(subject.id)!.total
+        : null,
     })),
     now,
   )
