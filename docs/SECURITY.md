@@ -55,3 +55,11 @@ Não registrar em analytics:
 
 Preferir eventos como:
 `exam_created`, `study_plan_generated`, `review_completed`.
+
+
+## Beta fechado por convite
+
+- No Supabase Auth, desabilitar cadastros públicos irrestritos.
+- Criar/invitar usuários apenas via fluxo administrativo controlado.
+- Testar se um e-mail não convidado recebe acesso indevido.
+- Verificar proteção também no backend; avisos visuais na UI não substituem autorização.
