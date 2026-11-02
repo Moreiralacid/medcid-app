@@ -5,41 +5,63 @@
 - [x] stack definida
 - [x] shell React/TypeScript
 - [x] cliente Supabase preparado
-- [x] migration inicial com RLS
-- [ ] criar projeto Supabase
-- [ ] aplicar migration
-- [ ] configurar Auth
+- [x] migrations iniciais com RLS
+- [x] criação automática de profile/plano Free preparada
+- [x] CI de build/TypeScript
+- [x] checklist de segurança
+- [ ] criar/conectar projeto Supabase real
+- [ ] aplicar migrations no banco
+- [ ] configurar Auth/redirect
 - [ ] validar login real
-- [ ] teste de isolamento entre dois usuários
-- [ ] importador do backup legado
+- [ ] testar isolamento RLS com dois usuários
 
 ## Sprint 1 — MVP
-- [ ] onboarding
-- [ ] disciplinas
-- [ ] tópicos
-- [ ] provas
-- [ ] algoritmo de prioridade
-- [ ] tela Hoje
-- [ ] plano semanal
-- [ ] revisões
-- [ ] registro de questões
+- [x] onboarding acadêmico
+- [x] disciplinas
+- [x] provas
+- [x] assuntos
+- [x] dificuldade
+- [x] domínio
+- [x] motor de prioridade
+- [x] tela Hoje
+- [x] revisões
+- [x] plano de 7 dias
+- [x] concluir tarefas do plano
+- [x] importador do backup legado
+- [x] eventos mínimos de produto
+- [ ] registrar sessões de questões pela interface nova
+- [ ] edição/exclusão de entidades
+- [ ] teste end-to-end com backend real
 
 ## Sprint 2 — Beta
-- [ ] analytics
-- [ ] 30–50 estudantes
+- [ ] analytics consultável
+- [ ] coorte de 30–50 estudantes
 - [ ] medir ativação
-- [ ] medir D7 e W4
-- [ ] corrigir abandono
+- [ ] medir D7
+- [ ] medir W4
+- [ ] identificar motivos de abandono
+- [ ] corrigir onboarding e retenção
 
 ## Sprint 3 — Receita
-- [ ] Free/Pro
-- [ ] checkout
-- [ ] assinatura
-- [ ] 10 pagantes reais
+- [ ] definir limites Free
+- [ ] definir recursos Pro
+- [ ] checkout web
+- [ ] status de assinatura
+- [ ] feature flags
+- [ ] cancelamento
+- [ ] primeiros 10 pagantes reais
 
-## Sprint 4 — Android
+## Sprint 4 — Distribuição
 - [ ] PWA de produção
-- [ ] Capacitor
-- [ ] testes físicos
+- [ ] Capacitor Android
+- [ ] testes em aparelhos físicos
 - [ ] Play Console
-- [ ] beta fechado
+- [ ] beta fechado Android
+- [ ] publicação pública
+
+## Gates
+1. Segurança multiusuário validada.
+2. Fluxo principal utilizável sem intervenção no banco.
+3. Usuário volta após uma semana.
+4. Usuário paga espontaneamente.
+5. Só então escalar aquisição.
