@@ -627,6 +627,33 @@ export default function Dashboard({ user, onSignOut }: Props) {
     }
   }
 
+  async function toggleTopicDone(topic: Topic) {
+    try {
+      const updated = await updateTopic(user.id, topic.id, {
+        name: topic.name,
+        difficulty: topic.difficulty,
+        mastery: topic.mastery,
+        status: topic.status === 'done' ? 'pending' : 'done',
+      })
+
+      setTopics((current) =>
+        current.map((item) => item.id === topic.id ? updated : item),
+      )
+
+      void trackProductEvent(
+        user.id,
+        updated.status === 'done' ? 'topic_completed' : 'topic_reopened',
+      )
+      setNotice(
+        updated.status === 'done'
+          ? 'Assunto marcado como concluído.'
+          : 'Assunto reaberto.',
+      )
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Falha ao atualizar.')
+    }
+  }
+
   async function removeTopic(topic: Topic) {
     const ok = window.confirm(
       `Excluir "${topic.name}"? Revisões e sessões vinculadas também serão removidas.`,
@@ -758,6 +785,19 @@ export default function Dashboard({ user, onSignOut }: Props) {
 
   const pendingReviews = reviews.filter((review) => review.status === 'pending')
   const dueReviews = pendingReviews.filter((review) => review.due_on <= todayIso())
+  const plan = normalizePlan(subscription?.plan)
+  const totalQuestionsSolved = questionLogs.reduce(
+    (sum, log) => sum + log.total,
+    0,
+  )
+
+  const questionPerformance = [...questionStatsByTopic.entries()]
+    .map(([topicId, stats]) => ({
+      topic: topicById.get(topicId) ?? null,
+      ...stats,
+    }))
+    .filter((item) => item.topic)
+    .sort((a, b) => a.rate - b.rate)
 
   return (
     <main className="app-shell">
@@ -766,7 +806,12 @@ export default function Dashboard({ user, onSignOut }: Props) {
           <span className="eyebrow">MEDCID</span>
           <strong>{profile?.display_name || user.email}</strong>
         </div>
-        <button className="secondary compact" onClick={onSignOut}>Sair</button>
+        <div className="topbar-actions">
+          <span className={`plan-badge ${plan}`}>
+            {plan === 'pro' ? 'PRO' : 'FREE · BETA'}
+          </span>
+          <button className="secondary compact" onClick={onSignOut}>Sair</button>
+        </div>
       </header>
 
       {notice && <div className="notice">{notice}</div>}
@@ -856,6 +901,7 @@ export default function Dashboard({ user, onSignOut }: Props) {
         <div><strong>{topics.length}</strong><span>assuntos</span></div>
         <div><strong>{exams.length}</strong><span>avaliações</span></div>
         <div><strong>{dueReviews.length}</strong><span>revisões vencidas</span></div>
+        <div><strong>{totalQuestionsSolved}</strong><span>questões resolvidas</span></div>
       </section>
 
       <section className="grid-two">
@@ -917,11 +963,30 @@ export default function Dashboard({ user, onSignOut }: Props) {
             <button type="submit">Adicionar</button>
           </form>
 
-          <div className="chip-list">
+          <div className="managed-list">
             {subjects.map((subject) => (
-              <span className="chip" key={subject.id}>
-                {subject.name} · {subject.priority_weight}/10
-              </span>
+              <div className="managed-row" key={subject.id}>
+                <span>
+                  <strong>{subject.name}</strong>
+                  <small>peso {subject.priority_weight}/10</small>
+                </span>
+                <div className="row-actions">
+                  <button
+                    type="button"
+                    className="ghost-button"
+                    onClick={() => editSubjectQuick(subject)}
+                  >
+                    Editar
+                  </button>
+                  <button
+                    type="button"
+                    className="danger-button"
+                    onClick={() => removeSubject(subject)}
+                  >
+                    Excluir
+                  </button>
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -964,6 +1029,37 @@ export default function Dashboard({ user, onSignOut }: Props) {
               Adicionar avaliação
             </button>
           </form>
+
+          <div className="managed-list">
+            {exams.slice(0, 8).map((exam) => {
+              const subject = subjects.find((item) => item.id === exam.subject_id)
+
+              return (
+                <div className="managed-row" key={exam.id}>
+                  <span>
+                    <strong>{exam.title}</strong>
+                    <small>{subject?.name} · {exam.exam_date}</small>
+                  </span>
+                  <div className="row-actions">
+                    <button
+                      type="button"
+                      className="ghost-button"
+                      onClick={() => editExamQuick(exam)}
+                    >
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      className="danger-button"
+                      onClick={() => removeExam(exam)}
+                    >
+                      Excluir
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
 
         <div className="panel">
@@ -1026,12 +1122,34 @@ export default function Dashboard({ user, onSignOut }: Props) {
             {topics.slice(-6).map((topic) => {
               const subject = subjects.find((item) => item.id === topic.subject_id)
               return (
-                <div className="topic-row" key={topic.id}>
+                <div className={`topic-row ${topic.status === 'done' ? 'done' : ''}`} key={topic.id}>
                   <div>
                     <strong>{topic.name}</strong>
-                    <span>{subject?.name}</span>
+                    <span>{subject?.name} · D{topic.difficulty} · domínio {topic.mastery}</span>
                   </div>
-                  <small>D{topic.difficulty} · domínio {topic.mastery}</small>
+                  <div className="row-actions">
+                    <button
+                      type="button"
+                      className="ghost-button"
+                      onClick={() => toggleTopicDone(topic)}
+                    >
+                      {topic.status === 'done' ? 'Reabrir' : 'Concluir'}
+                    </button>
+                    <button
+                      type="button"
+                      className="ghost-button"
+                      onClick={() => editTopicQuick(topic)}
+                    >
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      className="danger-button"
+                      onClick={() => removeTopic(topic)}
+                    >
+                      Excluir
+                    </button>
+                  </div>
                 </div>
               )
             })}
@@ -1079,12 +1197,142 @@ export default function Dashboard({ user, onSignOut }: Props) {
                     <strong>{topic?.name || 'Assunto'}</strong>
                     <span>{review.due_on}</span>
                   </div>
+                  <div className="row-actions">
+                    <button
+                      type="button"
+                      className="secondary compact"
+                      onClick={() => markReviewDone(review.id)}
+                    >
+                      Concluir
+                    </button>
+                    <button
+                      type="button"
+                      className="danger-button"
+                      onClick={() => removeReview(review)}
+                    >
+                      Excluir
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="panel">
+          <div className="panel-heading">
+            <span className="eyebrow">06 · QUESTÕES</span>
+            <h2>Transforme desempenho em prioridade</h2>
+          </div>
+
+          <form className="stack-form" onSubmit={submitQuestionLog}>
+            <select
+              value={questionSubjectId}
+              onChange={(event) => {
+                const subjectId = event.target.value
+                setQuestionSubjectId(subjectId)
+                const firstTopic = topics.find(
+                  (topic) => topic.subject_id === subjectId,
+                )
+                setQuestionTopicId(firstTopic?.id ?? '')
+              }}
+              required
+            >
+              <option value="">Selecione uma disciplina</option>
+              {subjects.map((subject) => (
+                <option key={subject.id} value={subject.id}>
+                  {subject.name}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={questionTopicId}
+              onChange={(event) => setQuestionTopicId(event.target.value)}
+            >
+              <option value="">Sem assunto específico</option>
+              {topics
+                .filter((topic) => topic.subject_id === questionSubjectId)
+                .map((topic) => (
+                  <option key={topic.id} value={topic.id}>
+                    {topic.name}
+                  </option>
+                ))}
+            </select>
+
+            <div className="rating-grid">
+              <label>
+                Total
+                <input
+                  type="number"
+                  min="1"
+                  max="10000"
+                  value={questionTotal}
+                  onChange={(event) => setQuestionTotal(event.target.value)}
+                  required
+                />
+              </label>
+
+              <label>
+                Acertos
+                <input
+                  type="number"
+                  min="0"
+                  max={questionTotal || undefined}
+                  value={questionCorrect}
+                  onChange={(event) => setQuestionCorrect(event.target.value)}
+                  required
+                />
+              </label>
+            </div>
+
+            <input
+              type="date"
+              value={questionDate}
+              onChange={(event) => setQuestionDate(event.target.value)}
+              required
+            />
+
+            <button type="submit" disabled={!subjects.length}>
+              Registrar sessão
+            </button>
+          </form>
+
+          <div className="performance-list">
+            {questionPerformance.slice(0, 5).map(({ topic, total, correct, rate }) => (
+              <div className="performance-row" key={topic!.id}>
+                <div>
+                  <strong>{topic!.name}</strong>
+                  <span>{correct}/{total} acertos</span>
+                </div>
+                <div className="accuracy">
+                  <span style={{ width: `${Math.round(rate)}%` }} />
+                </div>
+                <b>{Math.round(rate)}%</b>
+              </div>
+            ))}
+          </div>
+
+          <div className="managed-list">
+            {questionLogs.slice(0, 5).map((log) => {
+              const subject = subjects.find((item) => item.id === log.subject_id)
+              const topic = log.topic_id ? topicById.get(log.topic_id) : null
+              const rate = Math.round((log.correct / log.total) * 100)
+
+              return (
+                <div className="managed-row" key={log.id}>
+                  <span>
+                    <strong>{topic?.name || subject?.name || 'Questões'}</strong>
+                    <small>
+                      {log.correct}/{log.total} · {rate}% · {log.occurred_on}
+                    </small>
+                  </span>
                   <button
                     type="button"
-                    className="secondary compact"
-                    onClick={() => markReviewDone(review.id)}
+                    className="danger-button"
+                    onClick={() => removeQuestionLog(log.id)}
                   >
-                    Concluir
+                    Excluir
                   </button>
                 </div>
               )
@@ -1094,7 +1342,7 @@ export default function Dashboard({ user, onSignOut }: Props) {
 
         <div className="panel">
           <div className="panel-heading">
-            <span className="eyebrow">06 · MOTOR</span>
+            <span className="eyebrow">07 · MOTOR</span>
             <h2>Como a prioridade é calculada</h2>
           </div>
           <p>
@@ -1118,7 +1366,33 @@ export default function Dashboard({ user, onSignOut }: Props) {
 
         <div className="panel">
           <div className="panel-heading">
-            <span className="eyebrow">07 · MIGRAÇÃO</span>
+            <span className="eyebrow">08 · PLANO</span>
+            <h2>MEDCID {plan === 'pro' ? 'Pro' : 'Free'}</h2>
+          </div>
+
+          <p>
+            Durante o beta, o núcleo adaptativo permanece liberado para todos.
+            O Pro já está modelado para recursos avançados, mas a cobrança só
+            deve entrar depois de validarmos retenção.
+          </p>
+
+          <div className="plan-feature-list">
+            <div><span>Sincronização em nuvem</span><strong>✓</strong></div>
+            <div><span>Plano adaptativo</span><strong>✓ beta</strong></div>
+            <div>
+              <span>Analytics avançado</span>
+              <strong>{plan === 'pro' ? '✓' : 'Pro'}</strong>
+            </div>
+            <div>
+              <span>IA e automações futuras</span>
+              <strong>{plan === 'pro' ? '✓' : 'Pro'}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div className="panel">
+          <div className="panel-heading">
+            <span className="eyebrow">09 · MIGRAÇÃO</span>
             <h2>Trazer seu MEDCID antigo</h2>
           </div>
 
