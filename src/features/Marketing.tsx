@@ -240,7 +240,7 @@ export function Beta() {
             ) : (
               <p className="mk-beta-pending">{formUrl ? 'Confirme os três critérios para abrir o formulário de inscrição.' : 'Inscrições ainda não abertas. O formulário será disponibilizado após a validação da infraestrutura e da privacidade.'}</p>
             )}
-            <small>Não coletamos e-mail nem dados pessoais nesta página. A seleção e os termos de participação serão apresentados no formulário oficial quando ativo.</small>
+            <small>As respostas deste checklist ficam apenas na página e não são enviadas ao MEDCID. A hospedagem poderá registrar dados técnicos de acesso conforme a política aplicável. A seleção será explicada no formulário oficial quando estiver ativo.</small>
           </section>
         </div>
         <div className="mk-beta-bottom"><a href="/#simulador" className="mk-button mk-button-outline">Voltar ao simulador <span aria-hidden="true">↗</span></a></div>
