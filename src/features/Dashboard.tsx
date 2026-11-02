@@ -16,6 +16,11 @@ import {
   saveProfile,
 } from '../lib/academic'
 import { buildWeeklyPlan } from '../lib/planner'
+import { importLegacyBackup } from '../lib/legacyImport'
+import {
+  parseLegacyBackupText,
+  type LegacyImportPreview,
+} from '../lib/legacy'
 import { rankPriorities } from '../lib/priority'
 import type {
   Exam,
@@ -69,6 +74,11 @@ export default function Dashboard({ user, onSignOut }: Props) {
 
   const [reviewTopicId, setReviewTopicId] = useState('')
   const [reviewDate, setReviewDate] = useState(todayIso())
+
+  const [legacyPreview, setLegacyPreview] =
+    useState<LegacyImportPreview | null>(null)
+  const [legacyFileName, setLegacyFileName] = useState('')
+  const [legacyBusy, setLegacyBusy] = useState(false)
 
   async function reload() {
     const [
@@ -311,6 +321,56 @@ export default function Dashboard({ user, onSignOut }: Props) {
       setNotice('Revisão concluída.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Não foi possível concluir.')
+    }
+  }
+
+  async function previewLegacyFile(file: File | null) {
+    setLegacyPreview(null)
+    setLegacyFileName('')
+
+    if (!file) return
+    if (file.size > 5 * 1024 * 1024) {
+      setNotice('O backup excede o limite de 5 MB.')
+      return
+    }
+
+    try {
+      const text = await file.text()
+      const preview = parseLegacyBackupText(text)
+      setLegacyPreview(preview)
+      setLegacyFileName(file.name)
+      setNotice('Backup reconhecido. Revise a prévia antes de importar.')
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível reconhecer o backup.',
+      )
+    }
+  }
+
+  async function runLegacyImport() {
+    if (!legacyPreview) return
+
+    setLegacyBusy(true)
+    setNotice('Importando backup legado…')
+
+    try {
+      const result = await importLegacyBackup(user.id, legacyPreview)
+      await reload()
+      setLegacyPreview(null)
+      setLegacyFileName('')
+      setNotice(
+        `Importação concluída: ${result.subjectsCreated} disciplinas, ${result.topicsCreated} assuntos, ${result.reviewsCreated} revisões e ${result.questionsCreated} sessões de questões criadas.`,
+      )
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : 'A importação não pôde ser concluída.',
+      )
+    } finally {
+      setLegacyBusy(false)
     }
   }
 
@@ -705,6 +765,78 @@ export default function Dashboard({ user, onSignOut }: Props) {
               </div>
             ))}
           </div>
+        </div>
+
+        <div className="panel">
+          <div className="panel-heading">
+            <span className="eyebrow">07 · MIGRAÇÃO</span>
+            <h2>Trazer seu MEDCID antigo</h2>
+          </div>
+
+          <p>
+            Selecione um backup JSON exportado pelo MEDCID legado. Primeiro
+            mostramos uma prévia; nada é gravado antes da sua confirmação.
+          </p>
+
+          <label className="file-drop">
+            <span>Escolher backup JSON</span>
+            <input
+              type="file"
+              accept="application/json,.json"
+              onChange={(event) =>
+                previewLegacyFile(event.target.files?.[0] ?? null)
+              }
+            />
+          </label>
+
+          {legacyPreview && (
+            <div className="legacy-preview">
+              <div className="legacy-summary">
+                <strong>{legacyFileName}</strong>
+                <span>
+                  versão {legacyPreview.sourceVersion ?? 'não informada'}
+                </span>
+              </div>
+
+              <div className="metrics-strip compact-metrics">
+                <div>
+                  <strong>{legacyPreview.subjects.length}</strong>
+                  <span>disciplinas</span>
+                </div>
+                <div>
+                  <strong>{legacyPreview.topics.length}</strong>
+                  <span>assuntos</span>
+                </div>
+                <div>
+                  <strong>{legacyPreview.reviews.length}</strong>
+                  <span>revisões</span>
+                </div>
+                <div>
+                  <strong>{legacyPreview.questions.length}</strong>
+                  <span>questões</span>
+                </div>
+              </div>
+
+              {legacyPreview.warnings.length > 0 && (
+                <div className="warning-box">
+                  <strong>Atenção</strong>
+                  <ul>
+                    {legacyPreview.warnings.map((warning) => (
+                      <li key={warning}>{warning}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={runLegacyImport}
+                disabled={legacyBusy}
+              >
+                {legacyBusy ? 'Importando…' : 'Confirmar importação'}
+              </button>
+            </div>
+          )}
         </div>
       </section>
     </main>
