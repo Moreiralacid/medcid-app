@@ -406,3 +406,73 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+
+.file-drop {
+  display: grid;
+  place-items: center;
+  min-height: 104px;
+  padding: 18px;
+  border: 1px dashed #315773;
+  border-radius: 14px;
+  background: #06101c;
+  color: #a9c6d6;
+  cursor: pointer;
+  text-align: center;
+}
+
+.file-drop:hover {
+  border-color: #62dbff;
+  color: #dff8ff;
+}
+
+.file-drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.legacy-preview {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.legacy-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #c6dce8;
+}
+
+.legacy-summary span {
+  color: #7f97a7;
+  font-size: 0.78rem;
+}
+
+.compact-metrics {
+  margin: 0;
+}
+
+.warning-box {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 183, 77, 0.38);
+  border-radius: 12px;
+  background: rgba(255, 183, 77, 0.06);
+  color: #e9c78f;
+}
+
+.warning-box strong {
+  color: #ffd596;
+}
+
+.warning-box ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.warning-box li + li {
+  margin-top: 4px;
+}
