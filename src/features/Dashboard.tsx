@@ -33,6 +33,7 @@ import {
   downloadJsonExport,
   requestAccountDeletion,
 } from '../lib/account'
+import { todayIso, addDaysLocal as addDays } from '../lib/date'
 import { buildWeeklyPlan } from '../lib/planner'
 import { importLegacyBackup } from '../lib/legacyImport'
 import {
@@ -55,16 +56,6 @@ import type {
 type Props = {
   user: User
   onSignOut: () => Promise<void>
-}
-
-function todayIso() {
-  return new Date().toISOString().slice(0, 10)
-}
-
-function addDays(dateIso: string, days: number) {
-  const date = new Date(`${dateIso}T12:00:00`)
-  date.setDate(date.getDate() + days)
-  return date.toISOString().slice(0, 10)
 }
 
 export default function Dashboard({ user, onSignOut }: Props) {
