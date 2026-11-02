@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import type { User } from '@supabase/supabase-js'
 import {
+  completePlanItem,
   completeReview,
   createExam,
   createReview,
@@ -14,6 +15,7 @@ import {
   listSubjects,
   listTopics,
   saveProfile,
+  trackProductEvent,
 } from '../lib/academic'
 import { buildWeeklyPlan } from '../lib/planner'
 import { importLegacyBackup } from '../lib/legacyImport'
@@ -218,6 +220,9 @@ export default function Dashboard({ user, onSignOut }: Props) {
       })
 
       setProfile(saved)
+      void trackProductEvent(user.id, 'onboarding_profile_saved', {
+        semester: saved.semester ?? 0,
+      })
       setNotice('Perfil acadêmico salvo.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Não foi possível salvar.')
@@ -239,6 +244,9 @@ export default function Dashboard({ user, onSignOut }: Props) {
       setSubjectName('')
       if (!examSubjectId) setExamSubjectId(created.id)
       if (!topicSubjectId) setTopicSubjectId(created.id)
+      void trackProductEvent(user.id, 'subject_created', {
+        priority_weight: created.priority_weight,
+      })
       setNotice('Disciplina adicionada.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Não foi possível adicionar.')
@@ -264,6 +272,7 @@ export default function Dashboard({ user, onSignOut }: Props) {
       )
       setExamTitle('AP')
       setExamDate('')
+      void trackProductEvent(user.id, 'exam_created')
       setNotice('Avaliação adicionada.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Não foi possível adicionar.')
@@ -286,6 +295,10 @@ export default function Dashboard({ user, onSignOut }: Props) {
       setTopics((current) => [...current, created])
       setTopicName('')
       if (!reviewTopicId) setReviewTopicId(created.id)
+      void trackProductEvent(user.id, 'topic_created', {
+        difficulty: created.difficulty,
+        mastery: created.mastery,
+      })
       setNotice('Assunto adicionado ao motor de prioridade.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Não foi possível adicionar.')
@@ -306,6 +319,7 @@ export default function Dashboard({ user, onSignOut }: Props) {
       setReviews((current) =>
         [...current, created].sort((a, b) => a.due_on.localeCompare(b.due_on)),
       )
+      void trackProductEvent(user.id, 'review_scheduled')
       setNotice('Revisão programada.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Não foi possível programar.')
@@ -318,9 +332,29 @@ export default function Dashboard({ user, onSignOut }: Props) {
       setReviews((current) =>
         current.map((review) => review.id === reviewId ? updated : review),
       )
+      void trackProductEvent(user.id, 'review_completed')
       setNotice('Revisão concluída.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Não foi possível concluir.')
+    }
+  }
+
+  async function finishPlanItem(itemId: string) {
+    try {
+      const updated = await completePlanItem(user.id, itemId)
+      setPlanItems((current) =>
+        current.map((item) => item.id === itemId ? updated : item),
+      )
+      void trackProductEvent(user.id, 'study_plan_item_completed', {
+        item_id: itemId,
+      })
+      setNotice('Tarefa concluída. O progresso de hoje foi atualizado.')
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : 'Não foi possível concluir a tarefa.',
+      )
     }
   }
 
@@ -360,6 +394,12 @@ export default function Dashboard({ user, onSignOut }: Props) {
       await reload()
       setLegacyPreview(null)
       setLegacyFileName('')
+      void trackProductEvent(user.id, 'legacy_backup_imported', {
+        subjects: result.subjectsCreated,
+        topics: result.topicsCreated,
+        reviews: result.reviewsCreated,
+        questions: result.questionsCreated,
+      })
       setNotice(
         `Importação concluída: ${result.subjectsCreated} disciplinas, ${result.topicsCreated} assuntos, ${result.reviewsCreated} revisões e ${result.questionsCreated} sessões de questões criadas.`,
       )
@@ -404,6 +444,9 @@ export default function Dashboard({ user, onSignOut }: Props) {
       )
 
       setPlanItems(result.items)
+      void trackProductEvent(user.id, 'study_plan_generated', {
+        items: result.items.length,
+      })
       setNotice('Plano de 7 dias gerado pelo motor MEDCID.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Não foi possível gerar o plano.')
@@ -467,13 +510,23 @@ export default function Dashboard({ user, onSignOut }: Props) {
               const subject = subjects.find((s) => s.id === item.subject_id)
 
               return (
-                <article className="priority-card" key={item.id}>
+                <article className={`priority-card ${item.status === 'completed' ? 'done' : ''}`} key={item.id}>
                   <span className="priority-rank">{item.kind.toUpperCase()}</span>
                   <div>
                     <strong>{topic?.name || subject?.name || 'Estudo'}</strong>
                     <p>{item.minutes} min · {item.status}</p>
                   </div>
-                  <b>{item.minutes}</b>
+                  {item.status === 'completed' ? (
+                    <b>✓</b>
+                  ) : (
+                    <button
+                      type="button"
+                      className="secondary compact"
+                      onClick={() => finishPlanItem(item.id)}
+                    >
+                      Concluir
+                    </button>
+                  )}
                 </article>
               )
             })
