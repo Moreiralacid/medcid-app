@@ -4,18 +4,29 @@ import {
   completePlanItem,
   completeReview,
   createExam,
+  createQuestionLog,
   createReview,
   createStudyPlan,
   createSubject,
   createTopic,
+  deleteExam,
+  deleteQuestionLog,
+  deleteReview,
+  deleteSubject,
+  deleteTopic,
   getProfile,
+  getSubscription,
   listActivePlanItems,
   listExams,
+  listQuestionLogs,
   listReviews,
   listSubjects,
   listTopics,
   saveProfile,
   trackProductEvent,
+  updateExam,
+  updateSubject,
+  updateTopic,
 } from '../lib/academic'
 import { buildWeeklyPlan } from '../lib/planner'
 import { importLegacyBackup } from '../lib/legacyImport'
@@ -23,13 +34,16 @@ import {
   parseLegacyBackupText,
   type LegacyImportPreview,
 } from '../lib/legacy'
+import { normalizePlan } from '../lib/plans'
 import { rankPriorities } from '../lib/priority'
 import type {
   Exam,
   Profile,
+  QuestionLog,
   Review,
   StudyPlanItem,
   Subject,
+  Subscription,
   Topic,
 } from '../types/domain'
 
@@ -54,6 +68,8 @@ export default function Dashboard({ user, onSignOut }: Props) {
   const [topics, setTopics] = useState<Topic[]>([])
   const [exams, setExams] = useState<Exam[]>([])
   const [reviews, setReviews] = useState<Review[]>([])
+  const [questionLogs, setQuestionLogs] = useState<QuestionLog[]>([])
+  const [subscription, setSubscription] = useState<Subscription | null>(null)
   const [planItems, setPlanItems] = useState<StudyPlanItem[]>([])
   const [loading, setLoading] = useState(true)
   const [notice, setNotice] = useState('')
@@ -77,6 +93,12 @@ export default function Dashboard({ user, onSignOut }: Props) {
   const [reviewTopicId, setReviewTopicId] = useState('')
   const [reviewDate, setReviewDate] = useState(todayIso())
 
+  const [questionSubjectId, setQuestionSubjectId] = useState('')
+  const [questionTopicId, setQuestionTopicId] = useState('')
+  const [questionTotal, setQuestionTotal] = useState('20')
+  const [questionCorrect, setQuestionCorrect] = useState('')
+  const [questionDate, setQuestionDate] = useState(todayIso())
+
   const [legacyPreview, setLegacyPreview] =
     useState<LegacyImportPreview | null>(null)
   const [legacyFileName, setLegacyFileName] = useState('')
@@ -89,6 +111,8 @@ export default function Dashboard({ user, onSignOut }: Props) {
       nextTopics,
       nextExams,
       nextReviews,
+      nextQuestionLogs,
+      nextSubscription,
       nextPlanItems,
     ] = await Promise.all([
       getProfile(user.id),
@@ -96,6 +120,8 @@ export default function Dashboard({ user, onSignOut }: Props) {
       listTopics(user.id),
       listExams(user.id),
       listReviews(user.id),
+      listQuestionLogs(user.id),
+      getSubscription(user.id),
       listActivePlanItems(user.id),
     ])
 
@@ -104,6 +130,8 @@ export default function Dashboard({ user, onSignOut }: Props) {
     setTopics(nextTopics)
     setExams(nextExams)
     setReviews(nextReviews)
+    setQuestionLogs(nextQuestionLogs)
+    setSubscription(nextSubscription)
     setPlanItems(nextPlanItems)
 
     setDisplayName(nextProfile?.display_name ?? '')
@@ -116,6 +144,8 @@ export default function Dashboard({ user, onSignOut }: Props) {
     if (!examSubjectId && firstSubject) setExamSubjectId(firstSubject.id)
     if (!topicSubjectId && firstSubject) setTopicSubjectId(firstSubject.id)
     if (!reviewTopicId && firstTopic) setReviewTopicId(firstTopic.id)
+    if (!questionSubjectId && firstSubject) setQuestionSubjectId(firstSubject.id)
+    if (!questionTopicId && firstTopic) setQuestionTopicId(firstTopic.id)
   }
 
   useEffect(() => {
