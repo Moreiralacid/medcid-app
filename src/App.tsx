@@ -1,5 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
+import Dashboard from './features/Dashboard'
 import { supabase } from './lib/supabase'
 
 export default function App() {
@@ -52,48 +53,34 @@ export default function App() {
     return <main className="shell">Carregando MEDCID…</main>
   }
 
-  if (!session) {
-    return (
-      <main className="shell">
-        <section className="hero">
-          <span className="eyebrow">MEDCID · beta privado</span>
-          <h1>Seu semestre, transformado em prioridade.</h1>
-          <p>
-            A fundação comercial começou. Entre com seu e-mail para acessar o
-            ambiente autenticado.
-          </p>
-
-          <form className="auth-card" onSubmit={signIn}>
-            <label htmlFor="email">E-mail</label>
-            <input
-              id="email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="voce@exemplo.com"
-              required
-            />
-            <button type="submit">Receber link de acesso</button>
-            {message && <p className="message">{message}</p>}
-          </form>
-        </section>
-      </main>
-    )
+  if (session) {
+    return <Dashboard user={session.user} onSignOut={signOut} />
   }
 
   return (
     <main className="shell">
       <section className="hero">
-        <span className="eyebrow">MEDCID · ambiente autenticado</span>
-        <h1>Hoje começa o produto comercial.</h1>
+        <span className="eyebrow">MEDCID · beta privado</span>
+        <h1>Seu semestre, transformado em prioridade.</h1>
         <p>
-          Sessão ativa para <strong>{session.user.email}</strong>.
-          O próximo módulo será o onboarding acadêmico.
+          Organize provas e disciplinas. O MEDCID calcula o que merece sua
+          atenção e evolui para um plano adaptativo conforme você estuda.
         </p>
-        <button className="secondary" onClick={signOut}>
-          Sair
-        </button>
+
+        <form className="auth-card" onSubmit={signIn}>
+          <label htmlFor="email">E-mail</label>
+          <input
+            id="email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="voce@exemplo.com"
+            required
+          />
+          <button type="submit">Receber link de acesso</button>
+          {message && <p className="message">{message}</p>}
+        </form>
       </section>
     </main>
   )
