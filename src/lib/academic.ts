@@ -2,11 +2,13 @@ import { supabase } from './supabase'
 import type {
   Exam,
   PlannedDraft,
+  QuestionLog,
   Profile,
   Review,
   StudyPlan,
   StudyPlanItem,
   Subject,
+  Subscription,
   Topic,
 } from '../types/domain'
 
@@ -322,4 +324,182 @@ export async function trackProductEvent(
     // Analytics must never block the core study flow.
     console.warn('MEDCID analytics event failed', eventName, error.message)
   }
+}
+
+
+export async function listQuestionLogs(userId: string): Promise<QuestionLog[]> {
+  const { data, error } = await supabase
+    .from('question_logs')
+    .select('id,user_id,subject_id,topic_id,occurred_on,total,correct,created_at')
+    .eq('user_id', userId)
+    .order('occurred_on', { ascending: false })
+    .order('created_at', { ascending: false })
+
+  if (error) throw error
+  return (data ?? []) as QuestionLog[]
+}
+
+export async function createQuestionLog(
+  userId: string,
+  subjectId: string,
+  topicId: string | null,
+  occurredOn: string,
+  total: number,
+  correct: number,
+): Promise<QuestionLog> {
+  const { data, error } = await supabase
+    .from('question_logs')
+    .insert({
+      user_id: userId,
+      subject_id: subjectId,
+      topic_id: topicId,
+      occurred_on: occurredOn,
+      total,
+      correct,
+    })
+    .select('id,user_id,subject_id,topic_id,occurred_on,total,correct,created_at')
+    .single()
+
+  if (error) throw error
+  return data as QuestionLog
+}
+
+export async function deleteQuestionLog(
+  userId: string,
+  questionLogId: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from('question_logs')
+    .delete()
+    .eq('user_id', userId)
+    .eq('id', questionLogId)
+
+  if (error) throw error
+}
+
+export async function updateSubject(
+  userId: string,
+  subjectId: string,
+  patch: Pick<Subject, 'name' | 'priority_weight'>,
+): Promise<Subject> {
+  const { data, error } = await supabase
+    .from('subjects')
+    .update({
+      name: patch.name.trim(),
+      priority_weight: patch.priority_weight,
+    })
+    .eq('user_id', userId)
+    .eq('id', subjectId)
+    .select('id,user_id,name,priority_weight,created_at,updated_at')
+    .single()
+
+  if (error) throw error
+  return data as Subject
+}
+
+export async function deleteSubject(
+  userId: string,
+  subjectId: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from('subjects')
+    .delete()
+    .eq('user_id', userId)
+    .eq('id', subjectId)
+
+  if (error) throw error
+}
+
+export async function updateExam(
+  userId: string,
+  examId: string,
+  patch: Pick<Exam, 'title' | 'exam_date'>,
+): Promise<Exam> {
+  const { data, error } = await supabase
+    .from('exams')
+    .update({
+      title: patch.title.trim(),
+      exam_date: patch.exam_date,
+    })
+    .eq('user_id', userId)
+    .eq('id', examId)
+    .select('id,user_id,subject_id,title,exam_date,weight,created_at,updated_at')
+    .single()
+
+  if (error) throw error
+  return data as Exam
+}
+
+export async function deleteExam(
+  userId: string,
+  examId: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from('exams')
+    .delete()
+    .eq('user_id', userId)
+    .eq('id', examId)
+
+  if (error) throw error
+}
+
+export async function updateTopic(
+  userId: string,
+  topicId: string,
+  patch: Pick<Topic, 'name' | 'difficulty' | 'mastery' | 'status'>,
+): Promise<Topic> {
+  const { data, error } = await supabase
+    .from('topics')
+    .update({
+      name: patch.name.trim(),
+      difficulty: patch.difficulty,
+      mastery: patch.mastery,
+      status: patch.status,
+    })
+    .eq('user_id', userId)
+    .eq('id', topicId)
+    .select('id,user_id,subject_id,name,difficulty,mastery,status,created_at,updated_at')
+    .single()
+
+  if (error) throw error
+  return data as Topic
+}
+
+export async function deleteTopic(
+  userId: string,
+  topicId: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from('topics')
+    .delete()
+    .eq('user_id', userId)
+    .eq('id', topicId)
+
+  if (error) throw error
+}
+
+export async function deleteReview(
+  userId: string,
+  reviewId: string,
+): Promise<void> {
+  const { error } = await supabase
+    .from('reviews')
+    .delete()
+    .eq('user_id', userId)
+    .eq('id', reviewId)
+
+  if (error) throw error
+}
+
+export async function getSubscription(
+  userId: string,
+): Promise<Subscription | null> {
+  const { data, error } = await supabase
+    .from('subscriptions')
+    .select('id,user_id,provider,provider_customer_id,provider_subscription_id,plan,status,current_period_end,created_at,updated_at')
+    .eq('user_id', userId)
+    .maybeSingle()
+
+  if (error) throw error
+  return data as Subscription | null
 }
