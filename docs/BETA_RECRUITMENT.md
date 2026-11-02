@@ -1,6 +1,6 @@
 # MEDCID — Preparação do beta fechado
 
-**Status:** preparação. Não há inscrições ativas nem dados enviados pela página pública enquanto VITE_BETA_FORM_URL estiver vazio.
+**Status:** preparação. Não há envio de inscrições pela página pública enquanto VITE_BETA_FORM_URL estiver vazio. A hospedagem pode gerar logs técnicos de acesso.
 
 ## Objetivo
 
@@ -19,12 +19,13 @@ Validar a tese: estudantes de Medicina conseguem chegar à primeira recomendaç�
 
 1. Definir responsável comercial/controlador e contato de privacidade.
 2. Revisar e publicar Política de Privacidade e Termos de Uso definitivos.
-3. Concluir testes A/B de isolamento RLS.
-4. Implantar e testar exclusão de conta e exportação.
-5. Criar formulário externo HTTPS com aviso de privacidade e finalidade.
-6. Configurar no deploy: `VITE_BETA_FORM_URL=https://...`.
-7. Fazer inscrição-teste, confirmar quem recebe respostas e como são excluídas.
-8. Só então divulgar o endereço `/beta`.
+3. Configurar o Supabase Auth para aceitar somente participantes convidados (bloquear cadastro irrestrito).
+4. Concluir testes A/B de isolamento RLS.
+5. Implantar e testar exclusão de conta e exportação.
+6. Criar formulário externo HTTPS com aviso de privacidade e finalidade.
+7. Configurar no deploy: `VITE_BETA_FORM_URL=https://...`.
+8. Fazer inscrição-teste, confirmar quem recebe respostas e como são excluídas.
+9. Só então divulgar o endereço `/beta`.
 
 ## Campos sugeridos para o formulário
 
