@@ -38,6 +38,30 @@ export type Exam = {
   updated_at?: string
 }
 
+export type QuestionLog = {
+  id: string
+  user_id: string
+  subject_id: string
+  topic_id: string | null
+  occurred_on: string
+  total: number
+  correct: number
+  created_at?: string
+}
+
+export type Subscription = {
+  id: string
+  user_id: string
+  provider: string
+  provider_customer_id: string | null
+  provider_subscription_id: string | null
+  plan: 'free' | 'pro' | string
+  status: string
+  current_period_end: string | null
+  created_at?: string
+  updated_at?: string
+}
+
 export type Review = {
   id: string
   user_id: string
@@ -78,6 +102,7 @@ export type PriorityInput = {
   exam?: Exam
   topics?: Topic[]
   overdueReviews?: number
+  questionAccuracy?: number | null
 }
 
 export type PriorityResult = {
@@ -87,6 +112,7 @@ export type PriorityResult = {
   reason: string[]
   examDate: string | null
   daysUntilExam: number | null
+  questionAccuracy: number | null
 }
 
 export type PlannedDraft = {
