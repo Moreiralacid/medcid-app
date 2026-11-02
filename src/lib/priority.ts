@@ -14,15 +14,24 @@ export function daysUntil(dateIso: string, now = new Date()): number {
 }
 
 function urgencyScore(days: number | null): number {
-  if (days === null) return 4
+  if (days === null) return 3
   if (days < 0) return 0
-  if (days === 0) return 50
-  if (days <= 2) return 46
-  if (days <= 5) return 40
-  if (days <= 10) return 33
-  if (days <= 20) return 24
-  if (days <= 30) return 16
-  return 8
+  if (days === 0) return 45
+  if (days <= 2) return 42
+  if (days <= 5) return 36
+  if (days <= 10) return 30
+  if (days <= 20) return 22
+  if (days <= 30) return 15
+  return 7
+}
+
+function weakQuestionScore(accuracy: number | null | undefined): number {
+  if (accuracy === null || accuracy === undefined) return 0
+  if (accuracy < 50) return 8
+  if (accuracy < 60) return 7
+  if (accuracy < 70) return 5
+  if (accuracy < 80) return 3
+  return 0
 }
 
 export function calculatePriority(
@@ -48,17 +57,32 @@ export function calculatePriority(
       activeTopics.length
     : 3
 
+  const questionAccuracy =
+    input.questionAccuracy === null || input.questionAccuracy === undefined
+      ? null
+      : Math.min(100, Math.max(0, input.questionAccuracy))
+
   const urgency = urgencyScore(days)
-  const importance = Math.min(15, Math.max(1, input.subject.priority_weight) * 1.5)
-  const backlog = Math.round(pendingRatio * 13)
-  const difficulty = Math.round(((averageDifficulty - 1) / 4) * 10)
+  const importance = Math.min(
+    15,
+    Math.max(1, input.subject.priority_weight) * 1.5,
+  )
+  const backlog = Math.round(pendingRatio * 12)
+  const difficulty = Math.round(((averageDifficulty - 1) / 4) * 8)
   const lowMastery = Math.round(((5 - averageMastery) / 4) * 8)
   const reviews = Math.min(4, Math.max(0, input.overdueReviews ?? 0))
+  const weakQuestions = weakQuestionScore(questionAccuracy)
 
   const score = Math.round(
     Math.min(
       100,
-      urgency + importance + backlog + difficulty + lowMastery + reviews,
+      urgency +
+        importance +
+        backlog +
+        difficulty +
+        lowMastery +
+        reviews +
+        weakQuestions,
     ),
   )
 
@@ -77,6 +101,9 @@ export function calculatePriority(
   if (averageDifficulty >= 4) reason.push('dificuldade alta')
   if (averageMastery <= 2) reason.push('domínio baixo')
   if ((input.overdueReviews ?? 0) > 0) reason.push('revisões atrasadas')
+  if (questionAccuracy !== null && questionAccuracy < 70) {
+    reason.push(`questões em ${Math.round(questionAccuracy)}%`)
+  }
 
   return {
     subjectId: input.subject.id,
@@ -85,6 +112,7 @@ export function calculatePriority(
     reason,
     examDate: input.exam?.exam_date ?? null,
     daysUntilExam: days,
+    questionAccuracy,
   }
 }
 
