@@ -1,25 +1,53 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import type { User } from '@supabase/supabase-js'
 import {
+  completeReview,
   createExam,
+  createReview,
+  createStudyPlan,
   createSubject,
+  createTopic,
   getProfile,
+  listActivePlanItems,
   listExams,
+  listReviews,
   listSubjects,
+  listTopics,
   saveProfile,
 } from '../lib/academic'
+import { buildWeeklyPlan } from '../lib/planner'
 import { rankPriorities } from '../lib/priority'
-import type { Exam, Profile, Subject } from '../types/domain'
+import type {
+  Exam,
+  Profile,
+  Review,
+  StudyPlanItem,
+  Subject,
+  Topic,
+} from '../types/domain'
 
 type Props = {
   user: User
   onSignOut: () => Promise<void>
 }
 
+function todayIso() {
+  return new Date().toISOString().slice(0, 10)
+}
+
+function addDays(dateIso: string, days: number) {
+  const date = new Date(`${dateIso}T12:00:00`)
+  date.setDate(date.getDate() + days)
+  return date.toISOString().slice(0, 10)
+}
+
 export default function Dashboard({ user, onSignOut }: Props) {
   const [profile, setProfile] = useState<Profile | null>(null)
   const [subjects, setSubjects] = useState<Subject[]>([])
+  const [topics, setTopics] = useState<Topic[]>([])
   const [exams, setExams] = useState<Exam[]>([])
+  const [reviews, setReviews] = useState<Review[]>([])
+  const [planItems, setPlanItems] = useState<StudyPlanItem[]>([])
   const [loading, setLoading] = useState(true)
   const [notice, setNotice] = useState('')
 
@@ -34,24 +62,48 @@ export default function Dashboard({ user, onSignOut }: Props) {
   const [examTitle, setExamTitle] = useState('AP')
   const [examDate, setExamDate] = useState('')
 
+  const [topicSubjectId, setTopicSubjectId] = useState('')
+  const [topicName, setTopicName] = useState('')
+  const [topicDifficulty, setTopicDifficulty] = useState('3')
+  const [topicMastery, setTopicMastery] = useState('2')
+
+  const [reviewTopicId, setReviewTopicId] = useState('')
+  const [reviewDate, setReviewDate] = useState(todayIso())
+
   async function reload() {
-    const [nextProfile, nextSubjects, nextExams] = await Promise.all([
+    const [
+      nextProfile,
+      nextSubjects,
+      nextTopics,
+      nextExams,
+      nextReviews,
+      nextPlanItems,
+    ] = await Promise.all([
       getProfile(user.id),
       listSubjects(user.id),
+      listTopics(user.id),
       listExams(user.id),
+      listReviews(user.id),
+      listActivePlanItems(user.id),
     ])
 
     setProfile(nextProfile)
     setSubjects(nextSubjects)
+    setTopics(nextTopics)
     setExams(nextExams)
+    setReviews(nextReviews)
+    setPlanItems(nextPlanItems)
 
     setDisplayName(nextProfile?.display_name ?? '')
     setInstitution(nextProfile?.institution ?? '')
     setSemester(nextProfile?.semester?.toString() ?? '')
 
-    if (!examSubjectId && nextSubjects[0]) {
-      setExamSubjectId(nextSubjects[0].id)
-    }
+    const firstSubject = nextSubjects[0]
+    const firstTopic = nextTopics[0]
+
+    if (!examSubjectId && firstSubject) setExamSubjectId(firstSubject.id)
+    if (!topicSubjectId && firstSubject) setTopicSubjectId(firstSubject.id)
+    if (!reviewTopicId && firstTopic) setReviewTopicId(firstTopic.id)
   }
 
   useEffect(() => {
@@ -64,9 +116,26 @@ export default function Dashboard({ user, onSignOut }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user.id])
 
+  const topicById = useMemo(
+    () => new Map(topics.map((topic) => [topic.id, topic])),
+    [topics],
+  )
+
+  const topicsBySubject = useMemo(() => {
+    const map = new Map<string, Topic[]>()
+
+    for (const topic of topics) {
+      const list = map.get(topic.subject_id) ?? []
+      list.push(topic)
+      map.set(topic.subject_id, list)
+    }
+
+    return map
+  }, [topics])
+
   const nextExamBySubject = useMemo(() => {
     const map = new Map<string, Exam>()
-    const today = new Date().toISOString().slice(0, 10)
+    const today = todayIso()
 
     for (const exam of exams) {
       if (exam.exam_date < today) continue
@@ -76,15 +145,53 @@ export default function Dashboard({ user, onSignOut }: Props) {
     return map
   }, [exams])
 
+  const overdueReviewsBySubject = useMemo(() => {
+    const map = new Map<string, number>()
+    const today = todayIso()
+
+    for (const review of reviews) {
+      if (review.status !== 'pending' || review.due_on > today) continue
+      const topic = topicById.get(review.topic_id)
+      if (!topic) continue
+      map.set(topic.subject_id, (map.get(topic.subject_id) ?? 0) + 1)
+    }
+
+    return map
+  }, [reviews, topicById])
+
   const priorities = useMemo(
     () =>
       rankPriorities(
         subjects.map((subject) => ({
           subject,
           exam: nextExamBySubject.get(subject.id),
+          topics: topicsBySubject.get(subject.id) ?? [],
+          overdueReviews: overdueReviewsBySubject.get(subject.id) ?? 0,
         })),
       ),
-    [subjects, nextExamBySubject],
+    [subjects, nextExamBySubject, topicsBySubject, overdueReviewsBySubject],
+  )
+
+  const topRecommendation = useMemo(() => {
+    const top = priorities[0]
+    if (!top) return null
+
+    const candidateTopics = (topicsBySubject.get(top.subjectId) ?? [])
+      .filter((topic) => topic.status !== 'done' && topic.status !== 'archived')
+      .sort((a, b) => {
+        if (a.mastery !== b.mastery) return a.mastery - b.mastery
+        return b.difficulty - a.difficulty
+      })
+
+    return {
+      priority: top,
+      topic: candidateTopics[0] ?? null,
+    }
+  }, [priorities, topicsBySubject])
+
+  const todayPlan = useMemo(
+    () => planItems.filter((item) => item.scheduled_for === todayIso()),
+    [planItems],
   )
 
   async function submitProfile(event: FormEvent) {
@@ -121,6 +228,7 @@ export default function Dashboard({ user, onSignOut }: Props) {
       setSubjects((current) => [...current, created])
       setSubjectName('')
       if (!examSubjectId) setExamSubjectId(created.id)
+      if (!topicSubjectId) setTopicSubjectId(created.id)
       setNotice('Disciplina adicionada.')
     } catch (error) {
       setNotice(error instanceof Error ? error.message : 'Não foi possível adicionar.')
@@ -152,12 +260,105 @@ export default function Dashboard({ user, onSignOut }: Props) {
     }
   }
 
+  async function submitTopic(event: FormEvent) {
+    event.preventDefault()
+    if (!topicSubjectId || !topicName.trim()) return
+
+    try {
+      const created = await createTopic(
+        user.id,
+        topicSubjectId,
+        topicName,
+        Number(topicDifficulty),
+        Number(topicMastery),
+      )
+
+      setTopics((current) => [...current, created])
+      setTopicName('')
+      if (!reviewTopicId) setReviewTopicId(created.id)
+      setNotice('Assunto adicionado ao motor de prioridade.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Não foi possível adicionar.')
+    }
+  }
+
+  async function submitReview(event: FormEvent) {
+    event.preventDefault()
+    if (!reviewTopicId || !reviewDate) return
+
+    try {
+      const created = await createReview(
+        user.id,
+        reviewTopicId,
+        reviewDate,
+      )
+
+      setReviews((current) =>
+        [...current, created].sort((a, b) => a.due_on.localeCompare(b.due_on)),
+      )
+      setNotice('Revisão programada.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Não foi possível programar.')
+    }
+  }
+
+  async function markReviewDone(reviewId: string) {
+    try {
+      const updated = await completeReview(user.id, reviewId)
+      setReviews((current) =>
+        current.map((review) => review.id === reviewId ? updated : review),
+      )
+      setNotice('Revisão concluída.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Não foi possível concluir.')
+    }
+  }
+
+  async function generatePlan() {
+    if (!subjects.length) {
+      setNotice('Cadastre pelo menos uma disciplina.')
+      return
+    }
+
+    try {
+      const start = todayIso()
+      const drafts = buildWeeklyPlan({
+        subjects,
+        exams,
+        topics,
+        reviews,
+        startDate: start,
+        dailyMinutes: 90,
+      })
+
+      if (!drafts.length) {
+        setNotice('Não há dados suficientes para gerar o plano.')
+        return
+      }
+
+      const result = await createStudyPlan(
+        user.id,
+        start,
+        addDays(start, 6),
+        drafts,
+      )
+
+      setPlanItems(result.items)
+      setNotice('Plano de 7 dias gerado pelo motor MEDCID.')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Não foi possível gerar o plano.')
+    }
+  }
+
   if (loading) {
     return <main className="shell">Carregando seu semestre…</main>
   }
 
   const needsOnboarding =
     !profile?.semester || !profile?.institution || subjects.length === 0
+
+  const pendingReviews = reviews.filter((review) => review.status === 'pending')
+  const dueReviews = pendingReviews.filter((review) => review.due_on <= todayIso())
 
   return (
     <main className="app-shell">
@@ -174,32 +375,78 @@ export default function Dashboard({ user, onSignOut }: Props) {
       <section className="today-panel">
         <div>
           <span className="eyebrow">HOJE</span>
-          <h1>O que merece sua atenção agora.</h1>
-          <p>
-            A primeira versão do motor MEDCID combina proximidade da prova e
-            peso da disciplina. Tópicos, domínio e revisões serão incorporados
-            na próxima etapa.
-          </p>
+          <h1>
+            {topRecommendation?.topic?.name ||
+              topRecommendation?.priority.subjectName ||
+              'Defina sua primeira prioridade.'}
+          </h1>
+
+          {topRecommendation ? (
+            <>
+              <p>
+                <strong>{topRecommendation.priority.subjectName}</strong>
+                {' · '}
+                {topRecommendation.priority.reason.join(' · ')}
+              </p>
+              <div className="today-score">
+                prioridade {topRecommendation.priority.score}/100
+              </div>
+            </>
+          ) : (
+            <p>
+              Cadastre disciplina, prova e assunto para o MEDCID decidir o que
+              merece sua atenção agora.
+            </p>
+          )}
         </div>
 
         <div className="priority-list">
-          {priorities.slice(0, 3).map((item, index) => (
-            <article className="priority-card" key={item.subjectId}>
-              <span className="priority-rank">0{index + 1}</span>
-              <div>
-                <strong>{item.subjectName}</strong>
-                <p>{item.reason.join(' · ')}</p>
-              </div>
-              <b>{item.score}</b>
-            </article>
-          ))}
+          {todayPlan.length > 0 ? (
+            todayPlan.map((item) => {
+              const topic = item.topic_id ? topicById.get(item.topic_id) : null
+              const subject = subjects.find((s) => s.id === item.subject_id)
+
+              return (
+                <article className="priority-card" key={item.id}>
+                  <span className="priority-rank">{item.kind.toUpperCase()}</span>
+                  <div>
+                    <strong>{topic?.name || subject?.name || 'Estudo'}</strong>
+                    <p>{item.minutes} min · {item.status}</p>
+                  </div>
+                  <b>{item.minutes}</b>
+                </article>
+              )
+            })
+          ) : (
+            priorities.slice(0, 3).map((item, index) => (
+              <article className="priority-card" key={item.subjectId}>
+                <span className="priority-rank">0{index + 1}</span>
+                <div>
+                  <strong>{item.subjectName}</strong>
+                  <p>{item.reason.join(' · ')}</p>
+                </div>
+                <b>{item.score}</b>
+              </article>
+            ))
+          )}
 
           {!priorities.length && (
             <div className="empty-state">
               Cadastre sua primeira disciplina para o MEDCID começar a priorizar.
             </div>
           )}
+
+          <button type="button" onClick={generatePlan}>
+            Gerar plano de 7 dias
+          </button>
         </div>
+      </section>
+
+      <section className="metrics-strip">
+        <div><strong>{subjects.length}</strong><span>disciplinas</span></div>
+        <div><strong>{topics.length}</strong><span>assuntos</span></div>
+        <div><strong>{exams.length}</strong><span>avaliações</span></div>
+        <div><strong>{dueReviews.length}</strong><span>revisões vencidas</span></div>
       </section>
 
       <section className="grid-two">
@@ -312,15 +559,151 @@ export default function Dashboard({ user, onSignOut }: Props) {
 
         <div className="panel">
           <div className="panel-heading">
-            <span className="eyebrow">PRÓXIMO</span>
-            <h2>Motor adaptativo</h2>
+            <span className="eyebrow">04 · ASSUNTOS</span>
+            <h2>Dificuldade e domínio</h2>
+          </div>
+
+          <form className="stack-form" onSubmit={submitTopic}>
+            <select
+              value={topicSubjectId}
+              onChange={(event) => setTopicSubjectId(event.target.value)}
+              required
+            >
+              <option value="">Selecione uma disciplina</option>
+              {subjects.map((subject) => (
+                <option key={subject.id} value={subject.id}>{subject.name}</option>
+              ))}
+            </select>
+
+            <input
+              value={topicName}
+              onChange={(event) => setTopicName(event.target.value)}
+              placeholder="Vasculites"
+              required
+            />
+
+            <div className="rating-grid">
+              <label>
+                Dificuldade
+                <select
+                  value={topicDifficulty}
+                  onChange={(event) => setTopicDifficulty(event.target.value)}
+                >
+                  {[1,2,3,4,5].map((value) => (
+                    <option key={value} value={value}>{value}/5</option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                Domínio atual
+                <select
+                  value={topicMastery}
+                  onChange={(event) => setTopicMastery(event.target.value)}
+                >
+                  {[1,2,3,4,5].map((value) => (
+                    <option key={value} value={value}>{value}/5</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <button type="submit" disabled={!subjects.length}>
+              Adicionar assunto
+            </button>
+          </form>
+
+          <div className="topic-list">
+            {topics.slice(-6).map((topic) => {
+              const subject = subjects.find((item) => item.id === topic.subject_id)
+              return (
+                <div className="topic-row" key={topic.id}>
+                  <div>
+                    <strong>{topic.name}</strong>
+                    <span>{subject?.name}</span>
+                  </div>
+                  <small>D{topic.difficulty} · domínio {topic.mastery}</small>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="panel">
+          <div className="panel-heading">
+            <span className="eyebrow">05 · REVISÕES</span>
+            <h2>Não dependa da memória</h2>
+          </div>
+
+          <form className="stack-form" onSubmit={submitReview}>
+            <select
+              value={reviewTopicId}
+              onChange={(event) => setReviewTopicId(event.target.value)}
+              required
+            >
+              <option value="">Selecione um assunto</option>
+              {topics.map((topic) => (
+                <option key={topic.id} value={topic.id}>{topic.name}</option>
+              ))}
+            </select>
+
+            <input
+              type="date"
+              value={reviewDate}
+              onChange={(event) => setReviewDate(event.target.value)}
+              required
+            />
+
+            <button type="submit" disabled={!topics.length}>
+              Programar revisão
+            </button>
+          </form>
+
+          <div className="review-list">
+            {pendingReviews.slice(0, 6).map((review) => {
+              const topic = topicById.get(review.topic_id)
+              const overdue = review.due_on < todayIso()
+
+              return (
+                <div className={`review-row ${overdue ? 'overdue' : ''}`} key={review.id}>
+                  <div>
+                    <strong>{topic?.name || 'Assunto'}</strong>
+                    <span>{review.due_on}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="secondary compact"
+                    onClick={() => markReviewDone(review.id)}
+                  >
+                    Concluir
+                  </button>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="panel">
+          <div className="panel-heading">
+            <span className="eyebrow">06 · MOTOR</span>
+            <h2>Como a prioridade é calculada</h2>
           </div>
           <p>
-            A próxima entrega adiciona assuntos, dificuldade, domínio e revisões.
-            Esses dados alimentam a fórmula que já está implementada no código.
+            Cada disciplina recebe uma nota dinâmica. Quanto mais próxima a prova,
+            maior a dificuldade, menor o domínio, maior o volume pendente e mais
+            revisões atrasadas, maior a prioridade.
           </p>
           <div className="formula">
             urgência + peso + pendências + dificuldade + domínio + revisões
+          </div>
+
+          <div className="engine-list">
+            {priorities.slice(0, 5).map((item) => (
+              <div key={item.subjectId}>
+                <span>{item.subjectName}</span>
+                <strong>{item.score}/100</strong>
+              </div>
+            ))}
           </div>
         </div>
       </section>
