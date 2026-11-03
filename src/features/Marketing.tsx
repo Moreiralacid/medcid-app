@@ -121,7 +121,7 @@ function SiteHeader() {
       </a>
       <nav aria-label="Navegação principal">
         <a href="/#como-funciona">Como funciona</a>
-        <a href="/#simulador">Simulador</a>
+        <a href="/#simulador">Simulador</a><a href="/demo/primeiro-periodo">1º período</a>
         <a href="/#planos">Planos</a>
       </nav>
       <a href="/beta" className="mk-top-cta">Participar do beta <span aria-hidden="true">↗</span></a>
@@ -153,7 +153,7 @@ export function Landing() {
             <p>O MEDCID organiza disciplinas, assuntos, provas e revisões em prioridades claras. Um sistema de estudos pensado para a rotina de Medicina.</p>
             <div className="mk-hero-buttons">
               <a href="/#simulador" className="mk-button mk-button-primary">Testar o simulador <span aria-hidden="true">↗</span></a>
-              <a href="/beta" className="mk-button mk-button-outline">Conhecer o beta <span aria-hidden="true">→</span></a>
+              <a href="/demo/primeiro-periodo" className="mk-button mk-button-outline">Conhecer modelo do 1º período <span aria-hidden="true">→</span></a>
             </div>
             <div className="mk-smallprint"><span className="mk-symbol">✳</span> Construído para transformar planejamento em ação, um dia de cada vez.</div>
           </div>
