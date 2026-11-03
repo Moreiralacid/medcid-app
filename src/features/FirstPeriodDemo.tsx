@@ -145,6 +145,7 @@ export default function FirstPeriodDemo() {
           <div className="fp-actions">
             <button onClick={loadExample} type="button" className="fp-primary">Explorar exemplo fictício <span aria-hidden="true">↗</span></button>
             <a href="#fp-setup" className="fp-ghost fp-hero-link">Começar do zero <span aria-hidden="true">↓</span></a>
+            <a href="/central" className="fp-ghost fp-hero-link">Central de matérias <span aria-hidden="true">↗</span></a>
           </div>
           </div>
           <div className="fp-hero-preview" aria-hidden="true">
