@@ -1,5 +1,6 @@
 /**
- * Catálogo editorial da futura Central MEDCID.
+ * Catálogo exclusivo do MEDCID STUDY.
+ * O MEDCID Planner é um ecossistema independente e não é matéria do STUDY.
  * Informações curriculares são apenas hipóteses até aprovação dos planos da UEA.
  * Este arquivo NÃO autoriza acesso a conteúdo pago nem representa billing.
  */
@@ -12,7 +13,7 @@ export type StudyModule = {
   tier: ModuleTier
   state: ModuleState
   summary: string
-  type: 'planner' | 'subject'
+  type: 'subject'
   route?: string
 }
 export type LegacyGithubProject = {
@@ -23,12 +24,6 @@ export type LegacyGithubProject = {
 }
 
 export const periodOneCatalog: StudyModule[] = [
-  {
-    id: 'p1-introducao',title:'Comece por aqui',
-    period:1,tier:'gift',state:'demo',
-    summary:'Planner inicial: disciplinas, atividades, foco do dia e semana editável.',
-    type:'planner',route:'/demo/primeiro-periodo',
-  },
   {
     id:'p1-anatomia',title:'Anatomia Humana I',period:1,tier:'gift',
     state:'planned',summary:'Futura identificação de estruturas, atlas e exercícios.',
@@ -80,11 +75,11 @@ export const existingGithubProjects: LegacyGithubProject[] = [
   {id:'pneumo',title:'Pneumologia',repository:'Moreiralacid/clinica-medica-pneumologia-med46',note:'Projeto acadêmico existente'},
   {id:'psiquiatria',title:'Psiquiatria',repository:'Moreiralacid/psiquiatria-med46',note:'Projeto acadêmico existente'},
   {id:'urologia',title:'Urologia',repository:'Moreiralacid/urologia90',note:'Projeto acadêmico existente'},
-  {id:'planner',title:'MEDCID Planner original',repository:'Moreiralacid/medcid-plano-de-estudos',note:'Referência de identidade visual e estudos'},
 ]
 
 export function publicModuleRoute(module: StudyModule): string | null {
-  // A demonstração só abre conteúdo próprio gratuito e efetivamente pronto.
+  // Somente conteúdo didático pronto, gratuito e hospedado no STUDY.
+  // Nunca apontar para o MEDCID Planner ou GitHub Pages público como paywall.
   if(module.period!==1 || module.tier!=='gift' || module.state!=='demo') return null
   return module.route?.startsWith('/demo/') ? module.route : null
 }
