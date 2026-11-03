@@ -1,21 +1,21 @@
-# MEDCID — 1º período gratuito + central modular
+# MEDCID STUDY — 1º período gratuito + biblioteca modular
 
 **Decisão de produto (novembro de 2026):** construir módulos completos e gratuitos para o 1º período como um brinde real de entrada; futuramente oferecer os demais períodos como produtos pagos, se o valor e a demanda forem comprovados. Nenhuma cobrança está ativa.
 
 ## Arquitetura: central inspirada no Batcomputador
 
-- Uma **central** com navegação por período e disciplina, planner e acesso a conteúdos.
+- O **MEDCID STUDY** reúne navegação por período, disciplinas e acesso a conteúdos. O **MEDCID Planner** opera separadamente, em outro repositório.
 - Cada **módulo de matéria** pode continuar tendo seu próprio repositório GitHub. Registrar ID, período, título, recursos, versão, origem, status, licença e rota de acesso.
 - Primeiro integrar por **links de lançamento**. Iframe/microfrontend só depois de estudar CSP, origens permitidas e autenticação.
 - Visual do Planner original: roxo #6d28d9, violeta #8b5cf6, ciano #06b6d4, fundo #f6f7fb e cards brancos.
-- No futuro, uma conta e dados centralizados no Supabase com controles de acesso por usuário; sites atuais que salvam apenas em localStorage não compartilham progresso automaticamente.
+- No futuro, uma conta e dados centralizados no STUDY com controles de acesso por usuário; o MEDCID Planner continua independente. Login único e interoperabilidade são opcionais e ainda não foram implementados.
 - A central funciona como registro de módulos, não precisa duplicar todos os sites em um monólito.
 
 ## Modelo de negócio
 
 | Oferta | Preço | Status |
 |---|---|---|
-| Conteúdo completo do 1º período, por disciplina | Gratuito | Só planner demonstrativo está pronto; módulos disciplinares planejados |
+| Conteúdo completo do 1º período, por disciplina | Gratuito | Somente catálogo STUDY está pronto; módulos disciplinares planejados |
 | Módulos do 2º ao 12º períodos | Pago futuramente, preço e modelo a definir | Planejado; sem checkout |
 | Sites públicos existentes no GitHub | Livres no endereço público existente | Referência de integração, não conteúdo premium |
 
@@ -38,7 +38,8 @@ Os nomes das disciplinas apresentados na central são exemplos provisórios de u
 - [x] Catálogo gratuito do 1º período, sem fingir que os módulos já estão prontos.
 - [x] Períodos seguintes com indicação de acesso futuro, sem bloqueio apenas cosmético de conteúdos existentes.
 - [x] Lista de projetos GitHub públicos existentes na área técnica.
-- [x] Rota /central e atalho a partir da demonstração do Planner.
+- [x] Rota /central para MEDCID STUDY, com link externo para o MEDCID Planner.
+- [x] Separar as marcas, rotas e repositórios de MEDCID Planner e MEDCID STUDY.
 - [ ] Conferir currículo de 2027 com documentos oficiais.
 - [ ] Criar um módulo disciplinar completo como modelo replicável.
 - [ ] Definir comunicação de módulos e sincronização segura de progresso.
@@ -52,3 +53,5 @@ Os nomes das disciplinas apresentados na central são exemplos provisórios de u
 - https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site
 - https://supabase.com/docs/guides/database/postgres/row-level-security
 - https://www.gov.br/conselho-nacional-de-saude/pt-br/atos-normativos/resolucoes/2016/resolucao-no-510.pdf/view
+
+Veja também [Fronteira entre os dois ecossistemas](DOIS_ECOSSISTEMAS_MEDCID.md).
