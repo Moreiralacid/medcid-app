@@ -66,7 +66,7 @@ export default function FirstPeriodDemo() {
       return
     }
     const title = taskTitle.trim().slice(0, 100)
-    if (!title || !/^\\d{4}-\\d{2}-\\d{2}$/.test(dueOn)) {
+    if (!title || dueOn.length !== 10 || dueOn[4] !== '-' || dueOn[7] !== '-') {
       setMessage('Informe um título e uma data válida.')
       return
     }
