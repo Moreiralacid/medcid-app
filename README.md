@@ -1,74 +1,47 @@
-# MEDCID App
+# MEDCID STUDY — Central de disciplinas
 
-Base privada da versão comercial do MEDCID.
+Repositório privado do **MEDCID STUDY**, biblioteca acadêmica modular de Medicina. O produto é **separado** do [MEDCID Planner](https://github.com/Moreiralacid/medcid-plano-de-estudos), que continua sendo a ferramenta de organização pessoal.
 
-## Objetivo
+## Dois ecossistemas
 
-Transformar o protótipo pessoal do MEDCID em um SaaS educacional multiusuário para estudantes de Medicina.
+| Produto | Para quê? | Repositório |
+|---|---|---|
+| MEDCID Planner | Planejar rotina, tarefas, calendário e organização do estudo | [medcid-plano-de-estudos](https://github.com/Moreiralacid/medcid-plano-de-estudos) |
+| MEDCID STUDY | Aprender disciplinas, teoria, questões, simulados e flashcards | Este repositório (medcid-app) |
 
-## Stack inicial
+O STUDY está planejado para oferecer **1º período gratuitamente** e outros períodos sob modelo comercial futuro, ainda sem cobrança. Os módulos disciplinares do 1º período **não estão prontos**. O catálogo usa títulos provisórios até a confirmação do currículo da UEA.
 
-- React + TypeScript
-- Vite
-- Supabase Auth + Postgres
-- Row Level Security (RLS)
-- PWA/Android em etapa posterior
+## Status atual
 
-## Desenvolvimento local
+- Rotas `/` e `/central`: central MEDCID STUDY.
+- `/demo/primeiro-periodo`: aviso de migração para o produto Planner separado.
+- `/app` e `/beta`: fechadas ao público. Sem alunos, recrutamento, pagamento ou login.
+- Catálogo de matérias do 1º período (em preparação), períodos 2–12 futuros e seção técnica de repositórios existentes.
+- Supabase, migrations e componentes de um protótipo anterior ainda permanecem no repositório; **não estão integrados à experiência STUDY publicada**. Não apagar ou migrar dados sem inventário.
 
-1. Instale Node.js compatível com Vite 8.
-2. Copie `.env.example` para `.env.local`.
-3. Preencha as variáveis do projeto Supabase.
-4. Execute:
+## Stack
+
+React + TypeScript + Vite. Estrutura histórica de Supabase Auth, Postgres e RLS ainda presente para avaliação futura. O preview de desenvolvimento utiliza Vercel com acesso protegido.
+
+Para executar localmente:
 
 ```bash
 npm install
+npm test
+npm run build
 npm run dev
 ```
 
-## Segurança
+## Privacidade e autorização
 
-Nunca faça commit de:
-- `.env.local`
-- chaves privadas
-- `service_role`
-- segredos de billing
+Projetos GitHub Pages públicos não se tornam premium apenas por aparecerem com cadeado no catálogo. Conteúdo pago exigirá autenticação e autorização no servidor, além de armazenamento protegido. Sem dados reais de alunos durante o desenvolvimento técnico.
 
-A chave pública/publishable do Supabase pode existir no cliente **somente com RLS corretamente configurado**.
+Não versionar variáveis de ambiente privadas, service_role keys ou segredos de cobrança.
 
-## Estado
+## Documentação
 
-Sprint 0 — fundação comercial.
+- [Fronteiras dos dois produtos](docs/DOIS_ECOSSISTEMAS_MEDCID.md)
+- [1º período gratuito e módulos](docs/MODELO_BRINDE_E_MODULOS.md)
+- [Roadmap legado, a revisar](docs/ROADMAP.md)
 
-Veja:
-- `docs/ADR-001-platform.md`
-- `docs/ROADMAP.md`
-- `supabase/migrations/0001_initial.sql`
-
-## Rotas
-
-- `/` — landing page pública com simulador interativo, sem formulário de cadastro nem envio das escolhas do simulador; a hospedagem pode gerar logs técnicos.
-- `/beta` — informações e critérios do beta. Sem inscrição real enquanto `VITE_BETA_FORM_URL` estiver vazio.
-- `/app` — aplicativo autenticado, dependente do Supabase real.
-
-A página pública não carrega a sessão do aplicativo até o usuário entrar em `/app`.
-
-## Publicação do site
-
-O arquivo `vercel.json` define rewrites para abrir diretamente `/app` e `/beta` em um host Vercel, sem erro 404.
-
-Para publicar **somente a landing**:
-1. Implantar o repositório como projeto Vite.
-2. Build command: `npm run build`.
-3. Output directory: `dist`.
-4. Deixar as variáveis Supabase vazias até o backend estar validado.
-5. Manter `VITE_BETA_FORM_URL` vazio até o formulário ter aviso de privacidade e ser testado.
-6. Antes de habilitar `/app` externamente, restringir cadastro do Supabase Auth a convites autorizados; não confiar apenas no frontend.
-
-Para liberar inscrições:
-- configurar `VITE_BETA_FORM_URL` com URL HTTPS de um formulário realmente disponível;
-- revisar o roteiro em `docs/BETA_RECRUITMENT.md`.
-
-### Atenção
-
-Landing publicada **não significa** beta aberto. A autenticação, migrações SQL, RLS, exclusão de conta e fluxo de onboarding devem ser testados em infraestrutura real antes de receber estudantes.
+Fontes: https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages · https://supabase.com/docs/guides/database/postgres/row-level-security
