@@ -4,6 +4,7 @@ import { Beta, Landing } from './features/Marketing'
 import './index.css'
 
 const PrivateApp = lazy(() => import('./App'))
+const FirstPeriodDemo = lazy(() => import('./features/FirstPeriodDemo'))
 
 const route = window.location.pathname.replace(/\/+$/, '') || '/'
 const configured = Boolean(
@@ -28,9 +29,17 @@ function SetupPending() {
 }
 
 function Site() {
+  if (route === '/demo/primeiro-periodo') {
+    document.title = 'MEDCID · Protótipo do 1º período'
+    return (
+      <Suspense fallback={<main className="shell">Abrindo o protótipo…</main>}>
+        <FirstPeriodDemo />
+      </Suspense>
+    )
+  }
   if (route === '/app') {
     document.title = 'Entrar no MEDCID'
-    if (!configured) return <SetupPending />
+    if (!configured || import.meta.env.VITE_ENABLE_PRIVATE_APP !== 'true') return <SetupPending />
     return (
       <Suspense fallback={<main className="shell">Carregando MEDCID…</main>}>
         <PrivateApp />
