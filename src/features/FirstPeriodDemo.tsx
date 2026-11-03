@@ -113,15 +113,16 @@ export default function FirstPeriodDemo() {
   return (
     <div className="fp-page">
       <header className="fp-header">
-        <a className="fp-brand" href="/" aria-label="Voltar ao MEDCID">M<span>.</span> <strong>MEDCID</strong></a>
-        <span className="fp-header-tag">PROTÓTIPO · 1º PERÍODO · 2027</span>
+        <a className="fp-brand" href="/" aria-label="Voltar ao MEDCID"><span className="fp-brand-mark">M<span>.</span></span><strong>MEDCID</strong></a>
+        <span className="fp-header-tag"><span className="fp-tag-dot" /> PROTÓTIPO ACADÊMICO · 1º PERÍODO</span>
         <a className="fp-back" href="/">Voltar ao site</a>
       </header>
 
       <main className="fp-wrap">
-        <div className="fp-intro">
+        <section className="fp-intro" aria-labelledby="fp-hero-heading">
+          <div className="fp-hero-copy">
           <div className="fp-eyebrow"><span className="fp-dot"/> DESENVOLVIMENTO INTERNO · SEM PARTICIPANTES</div>
-          <h1>Seu primeiro semestre.<br/><em>Uma coisa de cada vez.</em></h1>
+          <h1 id="fp-hero-heading">Seu primeiro semestre.<br/><em>Uma coisa de cada vez.</em></h1>
           <p>Organize as disciplinas, registre os próximos compromissos e monte sua primeira semana de estudo. O objetivo é tornar a rotina compreensível desde o começo.</p>
           <div className="fp-notice" role="note">
             <strong>Ambiente de demonstração.</strong> Use apenas informações fictícias. Os dados ficam somente nesta página e desaparecem ao recarregar; não são enviados ao Supabase. Nenhuma disciplina exibida aqui representa a grade oficial da UEA.
@@ -130,7 +131,28 @@ export default function FirstPeriodDemo() {
             <button onClick={loadExample} type="button" className="fp-primary">Explorar exemplo fictício <span aria-hidden="true">↗</span></button>
             <button onClick={clearDemo} type="button" className="fp-ghost">Recomeçar</button>
           </div>
-        </div>
+          </div>
+          <div className="fp-hero-preview" aria-hidden="true">
+            <div className="fp-preview-window">
+              <div className="fp-preview-topbar">
+                <span className="fp-mini-logo">M<span>.</span></span>
+                <span>MEDCID <small>/ PRIMEIROS PASSOS</small></span>
+                <i />
+              </div>
+              <div className="fp-preview-body">
+                <span className="fp-preview-eyebrow">SUA JORNADA COMEÇA AQUI</span>
+                <h2>Pequenos passos.<br/>Uma rotina mais clara.</h2>
+                <div className="fp-preview-track">
+                  <div><b>01</b><span>Organize as disciplinas</span><i /></div>
+                  <div><b>02</b><span>Registre seus prazos</span><i /></div>
+                  <div><b>03</b><span>Monte sua semana</span><i /></div>
+                </div>
+                <div className="fp-preview-note"><span>✳</span> Cada etapa no seu tempo.</div>
+              </div>
+            </div>
+            <span className="fp-preview-decoration">01 / PRIMEIRO PERÍODO</span>
+          </div>
+        </section>
 
         <section className="fp-progress" aria-label="Progresso de preparação">
           <div><span>01</span><strong>Disciplinas</strong><small>{subjects.length ? subjects.length + ' cadastrada(s)' : 'Para começar'}</small></div>
@@ -175,7 +197,7 @@ export default function FirstPeriodDemo() {
 
           <div className="fp-stack">
             <section className="fp-card fp-focus" aria-labelledby="fp-focus-title">
-              <div className="fp-card-heading"><span className="fp-step">SUA VISÃO DE HOJE</span><h2 id="fp-focus-title">Por onde começar?</h2></div>
+              <div className="fp-card-heading"><span className="fp-step">SUA VISÃO DE HOJE</span><h2 id="fp-focus-title">Por onde começar?</h2><p>Uma sugestão de cada vez, com motivos transparentes.</p></div>
               {prioritized[0] ? <>
                 <div className="fp-main-task">
                   <span>PRIMEIRA SUGESTÃO</span>
@@ -195,7 +217,7 @@ export default function FirstPeriodDemo() {
             </section>
 
             <section className="fp-card" aria-labelledby="fp-week-title">
-              <div className="fp-card-heading"><span className="fp-step">PASSO 03</span><h2 id="fp-week-title">Sua primeira semana</h2><p>Quanto tempo você consegue reservar por dia? O limite é uma escolha sua.</p></div>
+              <div className="fp-card-heading"><span className="fp-step">PASSO 03</span><h2 id="fp-week-title">Sua primeira semana</h2><p>Escolha quanto tempo consegue reservar por dia. O ritmo é seu.</p></div>
               <div className="fp-time-options" role="group" aria-label="Minutos disponíveis por dia">
                 {howLong.map(n => <button className={dailyMinutes === n ? 'selected' : ''} key={n} type="button" aria-pressed={dailyMinutes === n} onClick={() => {setDailyMinutes(n);setShowPlan(false)}}>{n} min</button>)}
               </div>
