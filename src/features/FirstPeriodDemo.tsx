@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { todayIso } from '../lib/date'
+import { addDaysLocal, todayIso } from '../lib/date'
 import {
   createStarterWeek,
   prioritizeStarterTasks,
@@ -37,6 +37,10 @@ export default function FirstPeriodDemo() {
     [tasks, today, dailyMinutes],
   )
   const completed = tasks.filter(task => task.done).length
+  const pending = tasks.length - completed
+  const plannedMinutes = week.reduce((sum, item) => sum + item.minutes, 0)
+  const pendingMinutes = tasks.filter(task => !task.done).reduce((sum, task) => sum + task.minutes, 0)
+  const unplannedMinutes = Math.max(0, pendingMinutes - plannedMinutes)
   const subjectById = new Map(subjects.map(item => [item.id, item.name]))
   const progress = [
     subjects.length > 0,
@@ -115,7 +119,11 @@ export default function FirstPeriodDemo() {
     <div className={`fp-page${darkTheme ? " fp-dark" : ""}`}>
       <header className="fp-header">
         <a className="fp-brand" href="/" aria-label="Voltar ao MEDCID"><span className="fp-brand-mark">M<span>.</span></span><strong>MEDCID</strong></a>
-        <span className="fp-header-tag"><span className="fp-tag-dot" /> PROTÓTIPO ACADÊMICO · 1º PERÍODO</span>
+        <nav className="fp-header-nav" aria-label="Navegação da demonstração">
+          <a href="#fp-setup">Começo rápido</a>
+          <a href="#fp-focus">Foco de hoje</a>
+          <a href="#fp-week">Minha semana</a>
+        </nav>
         <div className="fp-nav-actions">
           <button className="fp-theme-toggle" type="button" aria-pressed={darkTheme} onClick={() => setDarkTheme(old => !old)} title="Alternar tema claro e escuro do Planner">
             {darkTheme ? "☀ Tema claro" : "☾ Tema escuro"}
@@ -127,15 +135,15 @@ export default function FirstPeriodDemo() {
       <main className="fp-wrap">
         <section className="fp-intro" aria-labelledby="fp-hero-heading">
           <div className="fp-hero-copy">
-          <div className="fp-eyebrow"><span className="fp-dot"/> MEDCID PLANNER · DEMONSTRAÇÃO FICTÍCIA</div>
+          <div className="fp-eyebrow"><span className="fp-dot"/> MEDCID · MODELO DO 1º PERÍODO</div>
           <h1 id="fp-hero-heading">Seu primeiro semestre.<br/><em>Uma coisa de cada vez.</em></h1>
-          <p>Organize as disciplinas, registre os próximos compromissos e monte sua primeira semana de estudo. O objetivo é tornar a rotina compreensível desde o começo.</p>
+          <p>Uma experiência de organização acadêmica para quem está chegando à Medicina: disciplinas, primeiras atividades e uma semana de estudos que cabe na sua rotina.</p>
           <div className="fp-notice" role="note">
             <strong>Ambiente de demonstração.</strong> Use apenas informações fictícias. Os dados ficam somente nesta página e desaparecem ao recarregar; não são enviados ao Supabase. Nenhuma disciplina exibida aqui representa a grade oficial da UEA.
           </div>
           <div className="fp-actions">
             <button onClick={loadExample} type="button" className="fp-primary">Explorar exemplo fictício <span aria-hidden="true">↗</span></button>
-            <button onClick={clearDemo} type="button" className="fp-ghost">Recomeçar</button>
+            <a href="#fp-setup" className="fp-ghost fp-hero-link">Começar do zero <span aria-hidden="true">↓</span></a>
           </div>
           </div>
           <div className="fp-hero-preview" aria-hidden="true">
@@ -169,8 +177,12 @@ export default function FirstPeriodDemo() {
 
         {message && <p className="fp-feedback" role="status">{message}</p>}
 
-        <div className="fp-grid">
-          <div className="fp-stack">
+        <section className="fp-workspace" id="fp-setup" aria-labelledby="fp-setup-title">
+          <div className="fp-section-heading">
+            <div><span className="fp-section-index">01 / COMEÇO RÁPIDO</span><h2 id="fp-setup-title">O semestre começa com organização.</h2><p>Dois passos curtos para montar o seu primeiro painel. Você decide o que cadastrar.</p></div>
+            <div className="fp-section-summary"><span>{subjects.length} disciplinas</span><span>{tasks.length} atividades</span><button type="button" onClick={clearDemo}>Limpar exemplo</button></div>
+          </div>
+          <div className="fp-setup-grid">
             <section className="fp-card" aria-labelledby="fp-subject-title">
               <div className="fp-card-heading"><span className="fp-step">PASSO 01</span><h2 id="fp-subject-title">Quais são suas disciplinas?</h2><p>Comece com uma. Não é necessário montar todo o semestre de uma vez.</p></div>
               <form onSubmit={addSubject} className="fp-form">
@@ -200,9 +212,14 @@ export default function FirstPeriodDemo() {
               </form>
             </section>
           </div>
+        </section>
 
-          <div className="fp-stack">
-            <section className="fp-card fp-focus" aria-labelledby="fp-focus-title">
+        <section className="fp-spotlight" id="fp-focus" aria-labelledby="fp-focus-title">
+          <div className="fp-section-heading">
+            <div><span className="fp-section-index">02 / FOCO DE HOJE</span><h2>Menos indecisão. Mais direção.</h2><p>Seu painel muda conforme os prazos e as tarefas concluídas.</p></div>
+            <div className="fp-section-summary"><span>{pending} pendentes</span><span>{completed} concluídas</span></div>
+          </div>
+          <section className="fp-card fp-focus" aria-labelledby="fp-focus-title">
               <div className="fp-card-heading"><span className="fp-step">SUA VISÃO DE HOJE</span><h2 id="fp-focus-title">Por onde começar?</h2><p>Uma sugestão de cada vez, com motivos transparentes.</p></div>
               {prioritized[0] ? <>
                 <div className="fp-main-task">
@@ -220,24 +237,33 @@ export default function FirstPeriodDemo() {
                 <p className="fp-small">Ordem gerada por uma heurística de prazo e dificuldade. Não mede aprendizagem e pode ser ajustada pelo aluno.</p>
               </> : <div className="fp-placeholder"><span>✳</span><p>{tasks.length ? 'Você concluiu todas as atividades desta simulação.' : 'Cadastre uma atividade ou carregue o exemplo para ver sua primeira prioridade.'}</p></div>}
               {completed > 0 && <p className="fp-completed">{completed} de {tasks.length} tarefa(s) concluída(s). <button onClick={() => setTasks(old => old.map(t => ({ ...t, done: false })))} type="button">Restaurar tarefas</button></p>}
-            </section>
+          </section>
+        </section>
 
-            <section className="fp-card" aria-labelledby="fp-week-title">
+        <section className="fp-week-wrap" id="fp-week" aria-labelledby="fp-week-title">
+          <div className="fp-section-heading">
+            <div><span className="fp-section-index">03 / SEMANA DE ESTUDOS</span><h2>Sete dias, um plano possível.</h2><p>Blocos de estudo ajustáveis, sem sobrecarregar o dia.</p></div>
+            <div className="fp-section-summary"><span>{dailyMinutes} min disponíveis / dia</span></div>
+          </div>
+          <section className="fp-card fp-week-panel" aria-labelledby="fp-week-title">
               <div className="fp-card-heading"><span className="fp-step">PASSO 03</span><h2 id="fp-week-title">Sua primeira semana</h2><p>Escolha quanto tempo consegue reservar por dia. O ritmo é seu.</p></div>
               <div className="fp-time-options" role="group" aria-label="Minutos disponíveis por dia">
                 {howLong.map(n => <button className={dailyMinutes === n ? 'selected' : ''} key={n} type="button" aria-pressed={dailyMinutes === n} onClick={() => {setDailyMinutes(n);setShowPlan(false)}}>{n} min</button>)}
               </div>
-              <button type="button" className="fp-primary fp-plan-button" disabled={!prioritized.length} onClick={() => setShowPlan(true)}>Montar semana de 7 dias</button>
+              <button type="button" className="fp-primary fp-plan-button" disabled={!prioritized.length} onClick={() => setShowPlan(true)}>Gerar minha semana de estudos <span aria-hidden="true">↗</span></button>
               {showPlan && <>
+                <div className="fp-week-summary" role="status">
+                  <div><strong>{Math.round(plannedMinutes / 60 * 10) / 10} h</strong><span>de estudo distribuídas</span></div>
+                  <div><strong>{dailyMinutes} min</strong><span>limite diário escolhido</span></div>
+                  <div><strong>{unplannedMinutes} min</strong><span>fora da semana, se houver</span></div>
+                </div>
                 <div className="fp-week" aria-label="Plano de sete dias">
                   {Array.from({length:7}, (_,day) => {
-                    const iso = new Date(today + 'T12:00:00')
-                    iso.setDate(iso.getDate() + day)
-                    const date = [iso.getFullYear(), String(iso.getMonth()+1).padStart(2,'0'), String(iso.getDate()).padStart(2,'0')].join('-')
+                    const date = addDaysLocal(today, day)
                     const sessions = week.filter(s => s.date === date)
-                    return <div className="fp-day" key={date}>
-                      <strong>{formatDay(date)}</strong>
-                      <div>{sessions.length ? sessions.map((session,index) => {
+                    return <div className={`fp-day${day === 0 ? " fp-day-today" : ""}`} key={date}>
+                      <div className="fp-day-head"><strong>{formatDay(date)}</strong><small>{day === 0 ? "HOJE" : `${sessions.reduce((sum, session) => sum + session.minutes, 0)} MIN`}</small></div>
+                      <div className="fp-day-content">{sessions.length ? sessions.map((session,index) => {
                         const task = tasks.find(t => t.id === session.taskId)
                         return <p key={session.taskId+'-'+index}><span>{task?.title}</span><b>{session.minutes} min</b></p>
                       }) : <small>Sem tarefas sugeridas</small>}</div>
@@ -246,14 +272,13 @@ export default function FirstPeriodDemo() {
                 </div>
                 <p className="fp-small">É um rascunho distribuído em blocos. Não substitui o calendário oficial nem seus compromissos. Tarefas que ultrapassarem a capacidade da semana permanecem pendentes.</p>
               </>}
-            </section>
-          </div>
-        </div>
+          </section>
+        </section>
 
         <footer className="fp-footer">
-          <span>MEDCID · PROTÓTIPO INTERNO</span>
-          <p>Conteúdos e atividades são exemplos artificiais. Nenhuma pesquisa com estudantes está sendo realizada nesta página.</p>
-          <a href="/">Voltar à apresentação do MEDCID</a>
+          <div className="fp-footer-brand"><span className="fp-footer-mark">M.</span><div><strong>MEDCID Planner</strong><small>Protótipo acadêmico · 1º período</small></div></div>
+          <p>Demonstração interna com dados fictícios. Sem cadastro, armazenamento de atividades ou pesquisa com estudantes.</p>
+          <a href="/">Voltar ao site do MEDCID</a>
         </footer>
       </main>
     </div>
