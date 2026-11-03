@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "TZ=America/Manaus node --experimental-strip-types --test src/lib/date.test.ts"
+    "test": "TZ=America/Manaus node --experimental-strip-types --test src/lib/*.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.118.0",
