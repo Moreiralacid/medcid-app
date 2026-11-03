@@ -1,4 +1,4 @@
-import { addDaysLocal, calendarDaysUntil } from './date'
+import { addDaysLocal, calendarDaysUntil } from './date.ts'
 
 export type StarterSubject = { id: string; name: string }
 export type StarterTask = {
