@@ -5,6 +5,7 @@ import './index.css'
 
 const PrivateApp = lazy(() => import('./App'))
 const FirstPeriodDemo = lazy(() => import('./features/FirstPeriodDemo'))
+const ModuleHub = lazy(() => import('./features/ModuleHub'))
 
 const route = window.location.pathname.replace(/\/+$/, '') || '/'
 const configured = Boolean(
@@ -29,6 +30,10 @@ function SetupPending() {
 }
 
 function Site() {
+  if (route === '/central') {
+    document.title = 'MEDCID · Central de Estudos'
+    return <Suspense fallback={<main className="shell">Abrindo a central…</main>}><ModuleHub /></Suspense>
+  }
   if (route === '/demo/primeiro-periodo') {
     document.title = 'MEDCID · Protótipo do 1º período'
     return (
