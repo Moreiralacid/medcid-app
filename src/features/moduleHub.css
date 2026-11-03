@@ -83,3 +83,19 @@
 @media(max-width:880px){.mh-hero{grid-template-columns:1fr}.mh-hero-side>div{max-width:520px}.mh-nav{display:none}.mh-course-grid,.mh-repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:590px){.mh-header{height:76px;width:calc(100% - 28px)}.mh-return{font-size:11px}.mh-wrap{padding:10px 11px 45px}.mh-hero{min-height:0;border-radius:22px;padding:39px 22px;gap:36px}.mh-hero h1{font-size:clamp(36px,9vw,55px)}.mh-actions{display:grid}.mh-actions a{width:100%}.mh-section{padding-top:48px}.mh-section-heading{align-items:flex-start;flex-direction:column}.mh-period-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mh-period{min-height:113px;padding:12px!important}.mh-period strong{font-size:11px}.mh-period small{font-size:10px}.mh-course-grid,.mh-repo-grid{grid-template-columns:1fr}.mh-course{min-height:235px}.mh-footer{margin-top:48px}}
 @media(max-width:380px){.mh-period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* MEDCID STUDY — identidade independente dentro da família MEDCID */
+.mh-study-wordmark{
+  display:inline-block;vertical-align:middle;
+  margin-left:2px;padding:4px 8px;
+  background:linear-gradient(135deg,rgba(109,40,217,.10),rgba(6,182,212,.14));
+  border:1px solid rgba(109,40,217,.20);border-radius:8px;
+  font-size:12px;font-weight:950;letter-spacing:.11em;color:var(--primary)
+}
+.mh-copy .mh-kicker{line-height:1.5}
+.mh-header>.fp-brand{white-space:nowrap}
+@media(max-width:590px){
+  .mh-study-wordmark{font-size:10px;padding:4px 5px}
+  .mh-header .fp-brand strong{font-size:13px}
+  .mh-header .mh-return{font-size:11px}
+}
