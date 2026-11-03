@@ -120,6 +120,7 @@ export default function FirstPeriodDemo() {
       <header className="fp-header">
         <a className="fp-brand" href="/" aria-label="Voltar ao MEDCID"><span className="fp-brand-mark">M<span>.</span></span><strong>MEDCID</strong></a>
         <nav className="fp-header-nav" aria-label="Navegação da demonstração">
+          <a href="/central">Central de matérias</a>
           <a href="#fp-setup">Começo rápido</a>
           <a href="#fp-focus">Foco de hoje</a>
           <a href="#fp-week">Minha semana</a>
