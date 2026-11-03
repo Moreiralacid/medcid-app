@@ -25,6 +25,7 @@ export default function FirstPeriodDemo() {
   const [minutes, setMinutes] = useState(45)
   const [difficulty, setDifficulty] = useState(2)
   const [showPlan, setShowPlan] = useState(false)
+  const [darkTheme, setDarkTheme] = useState(false)
   const [message, setMessage] = useState('')
 
   const prioritized = useMemo(
@@ -111,17 +112,22 @@ export default function FirstPeriodDemo() {
   }
 
   return (
-    <div className="fp-page">
+    <div className={`fp-page${darkTheme ? " fp-dark" : ""}`}>
       <header className="fp-header">
         <a className="fp-brand" href="/" aria-label="Voltar ao MEDCID"><span className="fp-brand-mark">M<span>.</span></span><strong>MEDCID</strong></a>
         <span className="fp-header-tag"><span className="fp-tag-dot" /> PROTÓTIPO ACADÊMICO · 1º PERÍODO</span>
-        <a className="fp-back" href="/">Voltar ao site</a>
+        <div className="fp-nav-actions">
+          <button className="fp-theme-toggle" type="button" aria-pressed={darkTheme} onClick={() => setDarkTheme(old => !old)} title="Alternar tema claro e escuro do Planner">
+            {darkTheme ? "☀ Tema claro" : "☾ Tema escuro"}
+          </button>
+          <a className="fp-back" href="/">Voltar ao site</a>
+        </div>
       </header>
 
       <main className="fp-wrap">
         <section className="fp-intro" aria-labelledby="fp-hero-heading">
           <div className="fp-hero-copy">
-          <div className="fp-eyebrow"><span className="fp-dot"/> DESENVOLVIMENTO INTERNO · SEM PARTICIPANTES</div>
+          <div className="fp-eyebrow"><span className="fp-dot"/> MEDCID PLANNER · DEMONSTRAÇÃO FICTÍCIA</div>
           <h1 id="fp-hero-heading">Seu primeiro semestre.<br/><em>Uma coisa de cada vez.</em></h1>
           <p>Organize as disciplinas, registre os próximos compromissos e monte sua primeira semana de estudo. O objetivo é tornar a rotina compreensível desde o começo.</p>
           <div className="fp-notice" role="note">
