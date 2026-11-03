@@ -34,6 +34,7 @@ import {
   requestAccountDeletion,
 } from '../lib/account'
 import { todayIso, addDaysLocal as addDays } from '../lib/date'
+import { getCohortGuidance } from '../lib/cohort'
 import { buildWeeklyPlan } from '../lib/planner'
 import { importLegacyBackup } from '../lib/legacyImport'
 import {
@@ -818,6 +819,7 @@ export default function Dashboard({ user, onSignOut }: Props) {
 
   const needsOnboarding =
     !profile?.semester || !profile?.institution || subjects.length === 0
+  const cohortGuidance = getCohortGuidance(semester ? Number(semester) : profile?.semester)
 
   const pendingReviews = reviews.filter((review) => review.status === 'pending')
   const dueReviews = pendingReviews.filter((review) => review.due_on <= todayIso())
@@ -972,6 +974,11 @@ export default function Dashboard({ user, onSignOut }: Props) {
           />
 
           <button type="submit">Salvar contexto</button>
+          {cohortGuidance && (
+            <p className="message">
+              <strong>{cohortGuidance.label}</strong> · {cohortGuidance.onboarding}
+            </p>
+          )}
         </form>
 
         <div className="panel">
