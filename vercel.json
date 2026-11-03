@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/central",
+      "destination": "/index.html"
+    },
+    {
       "source": "/demo/primeiro-periodo",
       "destination": "/index.html"
     },
