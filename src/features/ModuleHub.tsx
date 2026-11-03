@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { MEDCID_ECOSYSTEMS } from '../lib/ecosystems'
 import {
   existingGithubProjects,
   futurePeriods,
@@ -16,31 +17,31 @@ export default function ModuleHub() {
   return (
     <div className="fp-page mh-page">
       <header className="fp-header mh-header">
-        <a className="fp-brand" href="/" aria-label="MEDCID, voltar ao site">
+        <a className="fp-brand" href="/" aria-label="MEDCID STUDY, início">
           <span className="fp-brand-mark">M<span>.</span></span>
-          <strong>MEDCID</strong>
+          <strong>MEDCID <span className="mh-study-wordmark">STUDY</span></strong>
         </a>
         <nav aria-label="Navegação da central" className="mh-nav">
           <a href="#mh-periods">Períodos</a>
           <a href="#mh-courses">Disciplinas</a>
           <a href="#mh-integrations">Integrações</a>
         </nav>
-        <a className="mh-return" href="/demo/primeiro-periodo">Abrir planner <span aria-hidden="true">↗</span></a>
+        <a className="mh-return" href={MEDCID_ECOSYSTEMS.planner.siteUrl} target="_blank" rel="noopener noreferrer">MEDCID Planner <span aria-hidden="true">↗</span></a>
       </header>
       <main className="mh-wrap">
         <section className="mh-hero" aria-labelledby="mh-title">
           <div className="mh-copy">
-            <span className="mh-kicker">CENTRAL DE ESTUDOS · PROTÓTIPO 2027</span>
-            <h1 id="mh-title">Uma biblioteca inteira.<br/><em>O primeiro período é por nossa conta.</em></h1>
-            <p>Encontre seus módulos acadêmicos dentro de uma central. O 1º período será o presente de boas-vindas do MEDCID; os outros períodos estão sendo planejados como uma oferta futura.</p>
+            <span className="mh-kicker">MEDCID STUDY · BIBLIOTECA ACADÊMICA · PROTÓTIPO</span>
+            <h1 id="mh-title">Estude cada disciplina.<br/><em>Seu primeiro período será gratuito.</em></h1>
+            <p>Acesse módulos teóricos, questões comentadas, flashcards e simulados em uma biblioteca por período. O 1º período será o brinde do MEDCID STUDY; os demais poderão ser oferecidos separadamente no futuro.</p>
             <div className="mh-actions">
               <a className="mh-primary" href="#mh-courses">Explorar o 1º período <span aria-hidden="true">↗</span></a>
-              <a className="mh-secondary" href="#mh-integrations">Ver projetos GitHub</a>
+              <a className="mh-secondary" href={MEDCID_ECOSYSTEMS.planner.siteUrl} target="_blank" rel="noopener noreferrer">Conhecer o MEDCID Planner ↗</a>
             </div>
             <small>Prévia interna, com dados fictícios. Sem cadastros, cobrança ou inscrições.</small>
           </div>
           <div className="mh-hero-side" aria-hidden="true">
-            <div className="mh-preview-top"><span className="mh-preview-mark">M.</span><span>MEDCID / SUA JORNADA</span><span className="mh-preview-light"/></div>
+            <div className="mh-preview-top"><span className="mh-preview-mark">M.</span><span>MEDCID STUDY / CONTEÚDOS</span><span className="mh-preview-light"/></div>
             <div className="mh-journey">
               <span>ESCOLHA SEU CAMINHO</span>
               <div className="mh-journey-main"><strong>01</strong><div><b>1º PERÍODO</b><small>Brinde de boas-vindas</small></div><i>✓</i></div>
@@ -51,7 +52,7 @@ export default function ModuleHub() {
 
         <section id="mh-periods" className="mh-section" aria-labelledby="mh-periods-title">
           <div className="mh-section-heading">
-            <div><span className="mh-index">01 / SUA TRAJETÓRIA</span><h2 id="mh-periods-title">Escolha um período</h2><p>O caminho gratuito começa no 1º período. Os demais ainda não estão à venda.</p></div>
+            <div><span className="mh-index">01 / SUA TRAJETÓRIA</span><h2 id="mh-periods-title">Escolha um período</h2><p>Os materiais do 1º período estão em preparação para acesso gratuito; os demais ainda não estão disponíveis nem à venda.</p></div>
           </div>
           <div className="mh-period-grid">
             <button className={selectedPeriod === 1 ? 'mh-period selected' : 'mh-period'} type="button" aria-pressed={selectedPeriod===1} onClick={()=>setSelectedPeriod(1)}>
@@ -76,7 +77,7 @@ export default function ModuleHub() {
               <span className="mh-index">02 / BIBLIOTECA ACADÊMICA</span>
               <h2 id="mh-courses-title">{selectedPeriod===1?'Primeiro período: um presente para começar.':selectedPeriod+'º período: próximo capítulo.'}</h2>
               <p>{selectedPeriod===1
-                ? 'Os nomes abaixo são referências provisórias de uma matriz antiga. A grade de 2027 será confirmada pelos planos de ensino oficiais.'
+                ? 'Disciplinas previstas para o futuro MEDCID STUDY, usando uma matriz antiga como referência provisória. Não há módulos completos liberados neste momento.'
                 : 'Este módulo poderá fazer parte de uma oferta paga, mas preço, pagamento e acesso ainda não foram implementados.'}
               </p>
             </div>
@@ -88,7 +89,7 @@ export default function ModuleHub() {
                 const route=publicModuleRoute(module)
                 return <article className={route?'mh-course mh-course-featured':'mh-course'} key={module.id}>
                   <div className="mh-course-top"><span className="mh-course-number">{String(index+1).padStart(2,'0')}</span><span className={route?'mh-pill mh-pill-demo':'mh-pill'}>{route?'Abrir demonstração':'Em preparação'}</span></div>
-                  <div className="mh-course-icon" aria-hidden="true">{module.type==='planner'?'✳':'▤'}</div>
+                  <div className="mh-course-icon" aria-hidden="true">▤</div>
                   <h3>{module.title}</h3><p>{module.summary}</p>
                   {route ? <a className="mh-course-link" href={route}>Abrir módulo <span aria-hidden="true">↗</span></a>
                     : <span className="mh-course-pending">Conteúdo em desenvolvimento</span>}
@@ -126,13 +127,13 @@ export default function ModuleHub() {
               </article>
             ))}
           </div>}
-          <p className="mh-caution">Atenção: os projetos antigos têm links públicos. O MEDCID não deve vendê-los como conteúdo exclusivo enquanto permanecerem acessíveis fora de um sistema de autorização. Progresso, login e dados desses sites ainda não estão sincronizados com a central.</p>
+          <p className="mh-caution">Atenção: os projetos antigos têm links públicos. O MEDCID STUDY não deve vendê-los como conteúdo exclusivo enquanto permanecerem acessíveis fora de um sistema de autorização. Progresso, login e dados desses sites ainda não estão sincronizados com a central.</p>
         </section>
 
         <footer className="mh-footer">
-          <div className="fp-footer-brand"><span className="fp-footer-mark">M.</span><div><strong>MEDCID Planner</strong><small>Uma central de estudos, não doze sites desconectados.</small></div></div>
+          <div className="fp-footer-brand"><span className="fp-footer-mark">M.</span><div><strong>MEDCID STUDY</strong><small>Aprendizagem estruturada, disciplina por disciplina.</small></div></div>
           <p>Catálogo ilustrativo para desenvolvimento interno. Conteúdos e ofertas sujeitos a revisão curricular, acadêmica e comercial.</p>
-          <a href="/demo/primeiro-periodo">Ir para o planner ↗</a>
+          <a href={MEDCID_ECOSYSTEMS.planner.siteUrl} target="_blank" rel="noopener noreferrer">Abrir MEDCID Planner ↗</a>
         </footer>
       </main>
     </div>
