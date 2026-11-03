@@ -1,64 +1,45 @@
 import { StrictMode, Suspense, lazy } from 'react'
 import { createRoot } from 'react-dom/client'
-import { Beta, Landing } from './features/Marketing'
+import { MEDCID_ECOSYSTEMS, isStudyRoute } from './lib/ecosystems'
 import './index.css'
 
-const PrivateApp = lazy(() => import('./App'))
-const FirstPeriodDemo = lazy(() => import('./features/FirstPeriodDemo'))
-const ModuleHub = lazy(() => import('./features/ModuleHub'))
+const StudyHub = lazy(() => import('./features/ModuleHub'))
 
 const route = window.location.pathname.replace(/\/+$/, '') || '/'
-const configured = Boolean(
-  import.meta.env.VITE_SUPABASE_URL?.trim() &&
-  import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY?.trim(),
-)
 
-function SetupPending() {
+function ProductBoundary({ legacy = false }: { legacy?: boolean }) {
   return (
     <main className="shell">
       <section className="hero">
-        <span className="eyebrow">MEDCID · beta fechado</span>
-        <h1>O ambiente de estudos ainda não está liberado.</h1>
-        <p>
-          A versão comercial está sendo preparada. O acesso depende da
-          configuração do backend e de testes de segurança antes do beta.
+        <span className="eyebrow">{legacy ? 'MEDCID PLANNER' : 'MEDCID STUDY · ACESSO FECHADO'}</span>
+        <h1>{legacy ? 'O Planner agora é um produto separado.' : 'Este ambiente ainda não está liberado.'}</h1>
+        <p>{legacy
+          ? 'Para organizar disciplinas, tarefas e horários, use o MEDCID Planner original. Aqui ficam os módulos de estudo por disciplina.'
+          : 'O MEDCID STUDY está em desenvolvimento interno. Ainda não existem inscrições, cobrança ou acesso autenticado disponível.'}
         </p>
-        <a href="/" className="back-home">Voltar para a apresentação</a>
+        <a className="back-home" href={legacy ? MEDCID_ECOSYSTEMS.planner.siteUrl : '/central'}>
+          {legacy ? 'Abrir MEDCID Planner ↗' : 'Voltar à Central STUDY'}
+        </a>
       </section>
     </main>
   )
 }
 
 function Site() {
-  if (route === '/central') {
-    document.title = 'MEDCID · Central de Estudos'
-    return <Suspense fallback={<main className="shell">Abrindo a central…</main>}><ModuleHub /></Suspense>
+  if (isStudyRoute(route)) {
+    document.title = 'MEDCID STUDY — Sua biblioteca de Medicina'
+    return (
+      <Suspense fallback={<main className="shell">Abrindo MEDCID STUDY…</main>}>
+        <StudyHub />
+      </Suspense>
+    )
   }
   if (route === '/demo/primeiro-periodo') {
-    document.title = 'MEDCID · Protótipo do 1º período'
-    return (
-      <Suspense fallback={<main className="shell">Abrindo o protótipo…</main>}>
-        <FirstPeriodDemo />
-      </Suspense>
-    )
+    document.title = 'MEDCID Planner — Produto independente'
+    return <ProductBoundary legacy />
   }
-  if (route === '/app') {
-    document.title = 'Entrar no MEDCID'
-    if (!configured || import.meta.env.VITE_ENABLE_PRIVATE_APP !== 'true') return <SetupPending />
-    return (
-      <Suspense fallback={<main className="shell">Carregando MEDCID…</main>}>
-        <PrivateApp />
-      </Suspense>
-    )
-  }
-
-  if (route === '/beta') {
-    document.title = 'Participar do beta | MEDCID'
-    return <Beta />
-  }
-
-  document.title = 'MEDCID — Clareza para estudar Medicina'
-  return <Landing />
+  document.title = 'MEDCID STUDY — Acesso fechado'
+  return <ProductBoundary />
 }
 
 createRoot(document.getElementById('root')!).render(
