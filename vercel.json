@@ -1,6 +1,16 @@
 {
   "rewrites": [
-    { "source": "/app", "destination": "/index.html" },
-    { "source": "/beta", "destination": "/index.html" }
+    {
+      "source": "/demo/primeiro-periodo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/beta",
+      "destination": "/index.html"
+    }
   ]
 }
