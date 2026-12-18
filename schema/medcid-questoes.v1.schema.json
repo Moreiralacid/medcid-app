@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://medcid.app/schema/medcid-questoes.v1.json",
+  "title": "MEDCID — pacote de questões v1",
+  "description": "Formato canônico de importação da base de conhecimento do MEDCID STUDY. Não contém dados pessoais.",
+  "type": "object",
+  "required": ["format", "package", "sources", "topics", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "medcid-questoes/v1" },
+    "package": {
+      "type": "object",
+      "required": ["id", "title", "created_at"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "title": { "type": "string", "minLength": 3 },
+        "created_at": { "type": "string", "format": "date" },
+        "curator": { "type": "string" },
+        "extracted_from": { "type": "string", "description": "Plataforma ou arquivo de onde o pacote foi extraído (ex.: urologia90/src/ap2-questions.js)." },
+        "notes": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "topics": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/topic" }
+    },
+    "assessments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/assessment" }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/question" }
+    }
+  },
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "maxLength": 120
+    },
+    "subject": {
+      "enum": ["clinica-medica-2", "clinica-cirurgica-2", "dermatologia", "ortopedia", "urologia", "medicina-legal"],
+      "description": "Disciplinas do 6º período. Novas disciplinas entram aqui e na tabela content_subjects."
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "kind", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "kind": { "enum": ["prova_antiga", "compilado", "apostila", "aula", "livro", "diretriz", "artigo", "resumo_turma", "autoral"] },
+        "title": { "type": "string" },
+        "institution": { "type": "string", "examples": ["UEA/ESA"] },
+        "cohort": { "type": "string", "description": "Turma, ex.: MED42", "examples": ["MED42"] },
+        "term": { "type": "string", "pattern": "^\\d{4}\\.[12]$", "description": "Semestre letivo, ex.: 2024.2" },
+        "assessment": { "type": "string", "examples": ["AP1", "AP2", "AP3", "PF", "Tela"] },
+        "file": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "drive_id": { "type": "string" },
+            "filename": { "type": "string" },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          }
+        },
+        "url": { "type": "string", "format": "uri" },
+        "citation": { "type": "string", "description": "Referência bibliográfica completa, quando livro, diretriz ou artigo." }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "required": ["id", "subject", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug", "description": "Hierárquico por pontos: disciplina.area.assunto" },
+        "subject": { "$ref": "#/$defs/subject" },
+        "name": { "type": "string" },
+        "parent": { "oneOf": [{ "$ref": "#/$defs/slug" }, { "type": "null" }] }
+      }
+    },
+    "assessment": {
+      "type": "object",
+      "description": "Avaliação do semestre corrente. Aponta para assuntos, não para questões: um assunto cadastrado uma vez aparece na AP2, na PF e nas revisões.",
+      "required": ["id", "subject", "term", "label", "topics"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug" },
+        "subject": { "$ref": "#/$defs/subject" },
+        "term": { "type": "string", "pattern": "^\\d{4}\\.[12]$" },
+        "label": { "type": "string" },
+        "date": { "type": ["string", "null"], "format": "date" },
+        "date_status": { "enum": ["confirmada", "prevista", "a_confirmar"] },
+        "topics": { "type": "array", "items": { "$ref": "#/$defs/slug" }, "minItems": 1 }
+      }
+    },
+    "option": {
+      "type": "object",
+      "required": ["key", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "key": { "type": "string", "pattern": "^[A-H]$", "description": "Letra impressa na prova original. O embaralhamento é feito na hora de exibir." },
+        "text": { "type": "string", "minLength": 1 },
+        "is_correct": { "type": "boolean" },
+        "explanation": { "type": "string", "description": "Por que esta alternativa está certa ou errada." }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "required": ["kind", "note", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["gabarito_divergente", "gabarito_desatualizado", "duplicada", "numeracao_divergente", "comentario_nao_bate", "enunciado_incompleto", "imagem_ausente", "fora_do_escopo", "outro"] },
+        "note": { "type": "string" },
+        "related_question": { "$ref": "#/$defs/slug" },
+        "status": { "enum": ["aberta", "resolvida", "aceita"] },
+        "resolution": { "type": "string" },
+        "references": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": ["id", "version", "subject", "type", "topics", "origin", "stem", "answer", "explanation", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/slug", "description": "Estável e nunca reutilizado. Mudou o conteúdo? Suba version, não troque o id." },
+        "version": { "type": "integer", "minimum": 1 },
+        "subject": { "$ref": "#/$defs/subject" },
+        "type": { "enum": ["objetiva", "discursiva", "verdadeiro_falso", "imagem"] },
+        "topics": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/slug" },
+          "description": "O primeiro é o assunto principal."
+        },
+        "origin": {
+          "type": "object",
+          "required": ["kind"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["historica", "adaptada", "autoral"] },
+            "source": { "$ref": "#/$defs/slug" },
+            "page": { "type": "integer", "minimum": 1 },
+            "original_number": { "type": "string", "examples": ["Q3", "3a"] },
+            "label": { "type": "string", "examples": ["MED42 · AP2 2024.2 · Q3"] },
+            "reconstructed": { "type": "boolean", "description": "true quando o enunciado foi reconstruído de memória ou de foto ilegível." }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "kind": { "enum": ["historica", "adaptada"] } } },
+              "then": { "required": ["kind", "source"] }
+            }
+          ]
+        },
+        "stem": { "type": "string", "minLength": 5, "description": "Markdown." },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "kind"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "$ref": "#/$defs/slug" },
+              "kind": { "enum": ["imagem", "radiografia", "foto_clinica", "tabela", "audio"] },
+              "path": { "type": "string" },
+              "drive_id": { "type": "string" },
+              "caption": { "type": "string" },
+              "credit": { "type": "string" }
+            }
+          }
+        },
+        "options": { "type": "array", "items": { "$ref": "#/$defs/option" } },
+        "answer": {
+          "type": "object",
+          "required": ["status"],
+          "additionalProperties": false,
+          "properties": {
+            "key": { "type": ["string", "null"], "pattern": "^[A-H]$" },
+            "expected": { "type": "string", "description": "Resposta-modelo para discursivas." },
+            "status": {
+              "enum": ["oficial", "fundamentado", "inferido", "divergente", "sem_gabarito"],
+              "description": "oficial = gabarito publicado; fundamentado = sem gabarito, resposta sustentada por fonte; inferido = deduzido de resumo/colegas; divergente = fontes discordam (ver issues); sem_gabarito = ainda não respondida."
+            },
+            "historical_key": { "type": "string", "pattern": "^[A-H]$", "description": "Gabarito da banca quando diferente da resposta adotada." },
+            "references": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "explanation": {
+          "type": "object",
+          "required": ["text", "authorship"],
+          "additionalProperties": false,
+          "properties": {
+            "text": { "type": "string" },
+            "authorship": { "enum": ["humano", "ia", "ia_revisada"] },
+            "reviewed_on": { "type": "string", "format": "date" },
+            "update_note": { "type": "string", "description": "Atualização de diretriz que não muda o gabarito histórico." }
+          }
+        },
+        "pitfalls": { "type": "array", "items": { "type": "string" }, "description": "Pegadinhas." },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "issues": { "type": "array", "items": { "$ref": "#/$defs/issue" } },
+        "duplicate_of": { "oneOf": [{ "$ref": "#/$defs/slug" }, { "type": "null" }] },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "status": { "enum": ["rascunho", "revisada", "publicada", "arquivada"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "enum": ["objetiva", "imagem", "verdadeiro_falso"] } } },
+          "then": { "required": ["options"], "properties": { "options": { "minItems": 2 } } }
+        },
+        {
+          "if": { "properties": { "answer": { "properties": { "status": { "const": "divergente" } } } } },
+          "then": { "required": ["issues"], "properties": { "issues": { "minItems": 1 } } }
+        }
+      ]
+    }
+  }
+}

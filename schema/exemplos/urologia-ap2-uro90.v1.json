@@ -1,0 +1,2218 @@
+{
+  "format": "medcid-questoes/v1",
+  "package": {
+    "id": "urologia.ap2-2026-2.uro90",
+    "title": "Urologia AP2 2026.2 — questões históricas (extraídas do Uro90)",
+    "created_at": "2026-12-18",
+    "extracted_from": "Moreiralacid/urologia90 src/ap2-questions.js",
+    "notes": "Comentários gerados com IA no Uro90: authorship=ia até revisão humana. Status \"oficial\" assume que o gabarito do compilado é o da banca; conferir no PDF."
+  },
+  "sources": [
+    {
+      "id": "uea.uro.med42-ap2-2024-2",
+      "kind": "prova_antiga",
+      "title": "MED42 · AP2 2024.2",
+      "institution": "UEA/ESA",
+      "cohort": "MED42",
+      "assessment": "AP2",
+      "term": "2024.2"
+    },
+    {
+      "id": "uea.uro.med48-ap2",
+      "kind": "prova_antiga",
+      "title": "MED48 · AP2",
+      "institution": "UEA/ESA",
+      "cohort": "MED48",
+      "assessment": "AP2"
+    },
+    {
+      "id": "uea.uro.prova-parcial-ap2-antiga",
+      "kind": "compilado",
+      "title": "Prova parcial AP2 antiga",
+      "institution": "UEA/ESA",
+      "assessment": "AP2"
+    },
+    {
+      "id": "uea.uro.lista-de-revisao-ap2",
+      "kind": "compilado",
+      "title": "Lista de revisão AP2",
+      "institution": "UEA/ESA",
+      "assessment": "AP2"
+    },
+    {
+      "id": "uea.uro.med42-ap3-2024",
+      "kind": "prova_antiga",
+      "title": "MED42 · AP3 2024",
+      "institution": "UEA/ESA",
+      "cohort": "MED42",
+      "assessment": "AP3"
+    },
+    {
+      "id": "uea.uro.ap3-urologia-2022-2",
+      "kind": "prova_antiga",
+      "title": "AP3 Urologia 2022.2",
+      "institution": "UEA/ESA",
+      "assessment": "AP3",
+      "term": "2022.2"
+    },
+    {
+      "id": "uea.uro.prova-final-discursiva-antiga",
+      "kind": "compilado",
+      "title": "Prova final/discursiva antiga",
+      "institution": "UEA/ESA",
+      "assessment": "PF"
+    },
+    {
+      "id": "uea.uro.med42-ap2-2024",
+      "kind": "prova_antiga",
+      "title": "MED42 · AP2 2024",
+      "institution": "UEA/ESA",
+      "cohort": "MED42",
+      "assessment": "AP2"
+    }
+  ],
+  "topics": [
+    {
+      "id": "urologia.bas",
+      "subject": "urologia",
+      "name": "Fundamentos: anatomia, fisiologia e hematúria",
+      "parent": null
+    },
+    {
+      "id": "urologia.inf",
+      "subject": "urologia",
+      "name": "Infecções do trato urinário",
+      "parent": null
+    },
+    {
+      "id": "urologia.lit",
+      "subject": "urologia",
+      "name": "Litíase e obstrução",
+      "parent": null
+    },
+    {
+      "id": "urologia.fun",
+      "subject": "urologia",
+      "name": "Disfunções miccionais e HPB",
+      "parent": null
+    },
+    {
+      "id": "urologia.and",
+      "subject": "urologia",
+      "name": "Andrologia e emergências escrotais",
+      "parent": null
+    },
+    {
+      "id": "urologia.tra",
+      "subject": "urologia",
+      "name": "Trauma urológico e emergências",
+      "parent": null
+    },
+    {
+      "id": "urologia.ped",
+      "subject": "urologia",
+      "name": "Urologia pediátrica",
+      "parent": null
+    },
+    {
+      "id": "urologia.bas.bas-02",
+      "subject": "urologia",
+      "name": "Fisiologia da micção e exame urológico",
+      "parent": "urologia.bas"
+    },
+    {
+      "id": "urologia.inf.inf-04",
+      "subject": "urologia",
+      "name": "ITU baixa: cistite e uretrite",
+      "parent": "urologia.inf"
+    },
+    {
+      "id": "urologia.inf.inf-06",
+      "subject": "urologia",
+      "name": "Prostatite e epididimite",
+      "parent": "urologia.inf"
+    },
+    {
+      "id": "urologia.lit.lit-09",
+      "subject": "urologia",
+      "name": "Cólica renal: diagnóstico e crise",
+      "parent": "urologia.lit"
+    },
+    {
+      "id": "urologia.fun.fun-13",
+      "subject": "urologia",
+      "name": "Incontinência urinária e prolapso",
+      "parent": "urologia.fun"
+    },
+    {
+      "id": "urologia.fun.fun-14",
+      "subject": "urologia",
+      "name": "Bexiga neurogênica e retenção urinária",
+      "parent": "urologia.fun"
+    },
+    {
+      "id": "urologia.and.and-20",
+      "subject": "urologia",
+      "name": "Bolsa escrotal aguda e torção testicular",
+      "parent": "urologia.and"
+    },
+    {
+      "id": "urologia.and.and-22",
+      "subject": "urologia",
+      "name": "Disfunção erétil e priapismo",
+      "parent": "urologia.and"
+    },
+    {
+      "id": "urologia.tra.tra-24",
+      "subject": "urologia",
+      "name": "Trauma renal e ureteral",
+      "parent": "urologia.tra"
+    },
+    {
+      "id": "urologia.tra.tra-25",
+      "subject": "urologia",
+      "name": "Trauma vesical e uretral",
+      "parent": "urologia.tra"
+    },
+    {
+      "id": "urologia.ped.ped-27",
+      "subject": "urologia",
+      "name": "Criptorquidia, fimose e hérnia inguinal",
+      "parent": "urologia.ped"
+    }
+  ],
+  "questions": [
+    {
+      "id": "urologia.ap2-m1-01",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.fun.fun-13"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap2-2024-2",
+        "original_number": "Q1",
+        "label": "MED42 · AP2 2024.2 · Q1"
+      },
+      "stem": "São causas/contextos de incontinência urinária masculina e feminina, EXCETO:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Histerectomia.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Partos normais.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "HPB (incontinência por transbordamento).",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Prostatectomia radical.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Laparotomia exploradora.",
+          "is_correct": true
+        }
+      ],
+      "answer": {
+        "key": "E",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "A histerectomia altera o suporte do assoalho pélvico e predispõe à incontinência de esforço. Partos normais são apontados como fator de lesão do suporte pélvico. A HPB pode produzir grande resíduo e incontinência por transbordamento/paradoxal. A prostatectomia radical é causa clássica por comprometimento do mecanismo esfincteriano. A laparotomia exploradora, isoladamente, não é mecanismo típico de incontinência no material da disciplina. A banca mistura procedimentos reais associados à incontinência com um procedimento abdominal genérico.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m1"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m1-02",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.bas.bas-02"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap2-2024-2",
+        "original_number": "Q2",
+        "label": "MED42 · AP2 2024.2 · Q2"
+      },
+      "stem": "Adrenalina e noradrenalina ligam-se predominantemente a qual receptor presente na musculatura detrusora para promover relaxamento e aumento da capacidade de armazenamento?",
+      "options": [
+        {
+          "key": "A",
+          "text": "M1.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Beta-1.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "M2.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Beta-3.",
+          "is_correct": true
+        },
+        {
+          "key": "E",
+          "text": "M3.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "D",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "O receptor β3 adrenérgico é o alvo cobrado para relaxamento do detrusor e armazenamento vesical. M1 não é o receptor ensinado para esse efeito; β1 não é o alvo enfatizado pela aula; M2 e M3 pertencem ao grupo muscarínico relacionado à contração detrusora. A pegadinha é trocar β3, que relaxa, por M3, que contrai.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m1"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m1-03",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.fun.fun-14"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap2-2024-2",
+        "original_number": "Q3",
+        "label": "MED42 · AP2 2024.2 · Q3"
+      },
+      "stem": "O exame que melhor avalia a fisiologia vesical em pacientes com história de TRM após a fase de choque medular é:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Uretrocistografia miccional.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "US dos rins e vias urinárias com resíduo pós-miccional.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Estudo urodinâmico.",
+          "is_correct": true
+        },
+        {
+          "key": "D",
+          "text": "TC helicoidal do abdome total com contraste.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Videocistoscopia.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "C",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "O estudo urodinâmico é o exame funcional destacado para avaliar armazenamento, esvaziamento, pressão, complacência e coordenação detrusor-esfíncter. A uretrocistografia demonstra anatomia e refluxo, mas não substitui a avaliação funcional completa; o ultrassom mede anatomia e resíduo, mas não caracteriza pressão e coordenação; a TC é anatômica; a cistoscopia avalia a luz do trato urinário inferior, não a fisiologia completa. Imagem anatômica não substitui teste funcional.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: em pacientes neurológicos, a EAU considera a videourodinâmica o procedimento ideal quando disponível; na indisponibilidade, cistometria de enchimento seguida de estudo pressão-fluxo. O gabarito histórico continua correto."
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m1"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m1-04",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.fun.fun-13"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap2-2024-2",
+        "original_number": "Q4",
+        "label": "MED42 · AP2 2024.2 · Q4"
+      },
+      "stem": "Paciente de 45 anos com disúria, polaciúria, nictúria e episódios de urgência com/sem incontinência, com uroculturas repetidamente negativas. Hipótese e tratamento mais compatíveis:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bexiga hiperativa e agonistas beta-3.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "Bexiga atônica e antibioticoterapia.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Bexiga hiperativa e antibioticoterapia.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Litíase vesical e cistolitotripsia.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Bexiga atônica e antagonistas M3.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Urgência, frequência e nictúria com culturas repetidamente negativas formam o padrão cobrado de bexiga hiperativa; β3 é uma opção ensinada. Bexiga atônica associa-se mais a esvaziamento inadequado/retenção, e cultura negativa não sustenta antibiótico. O diagnóstico pode ser OAB, mas antibioticoterapia não corresponde ao mecanismo da síndrome. O enunciado não oferece achado que sustente cálculo vesical. Bloquear receptor muscarínico na bexiga atônica reduziria ainda mais a contração detrusora. Disúria não obriga ITU quando a cultura permanece negativa.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: β3 agonistas seguem como opção na OAB não neurogênica. Em neurobexiga, a EAU 2026 não recomenda usá-los com a finalidade específica de reduzir hiperatividade detrusora neurogênica comprovada."
+      },
+      "difficulty": 2,
+      "tags": [
+        "ap2-m1"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m1-05",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.fun.fun-14"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q5",
+        "label": "MED48 · AP2 · Q5"
+      },
+      "stem": "Paciente de 20 anos após mergulho em águas rasas com lesão medular C3/C4, cateterismo intermitente e, no 6º mês, ureia 99, creatinina 2,5 e uretero-hidronefrose grau IV. Qual diagnóstico explica as alterações?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bexiga atônica com elevado resíduo pós-miccional.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Bexiga hiperativa com esfíncter urinário normal.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Dissinergismo vesicoesfincteriano associado a refluxo vesicoureteral grave.",
+          "is_correct": true
+        },
+        {
+          "key": "D",
+          "text": "Bexiga de padrão normal associada a refluxo vesicoureteral grave.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Cateterismo limpo intermitente realizado de forma inadequada.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "C",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Detrusor e esfíncter contraindo juntos elevam a pressão vesical, favorecendo refluxo, hidronefrose e perda renal. Uma bexiga atônica pode reter urina, mas o material destaca a dissinergia de alta pressão como padrão que mais ameaça o trato superior. Se o esfíncter relaxa adequadamente, a pressão de esvaziamento tende a ser menos agressiva. Bexiga funcionalmente normal não explica o padrão neurológico de alta pressão. Técnica inadequada de cateterismo pode causar complicações, mas não é a explicação fisiopatológica principal cobrada no caso. Não foque apenas no resíduo: na neurobexiga, alta pressão é a ameaça renal central.",
+        "authorship": "ia"
+      },
+      "difficulty": 2,
+      "tags": [
+        "ap2-m1"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m1-06",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.bas.bas-02"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q6",
+        "label": "MED48 · AP2 · Q6"
+      },
+      "stem": "Quais os receptores responsáveis pela contração da musculatura detrusora?",
+      "options": [
+        {
+          "key": "A",
+          "text": "M2 e M3.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "Alfa-1a.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Beta-3.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Alfa-2a.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "M1.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "A combinação M2 e M3 é a cobrada pela prova e repetida no material antigo da disciplina. Alfa-1 associa-se ao tônus da saída vesical/uretra prostática, não à contração principal do detrusor. Beta-3 está ligado ao relaxamento do detrusor durante o armazenamento. Alfa-2 não é o receptor ensinado como efetor principal da contração detrusora. M1 não é o receptor cobrado para a contração vesical. Para a prova histórica, memorize M2 + M3; dentro da revisão atual, M3 aparece como principal efetor funcional.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: a resposta mais específica para o principal receptor funcional da contração detrusora é M3. M2/M3 permanece como formulação histórica da banca."
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m1"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m1-07",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.bas.bas-02"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q7",
+        "label": "MED48 · AP2 · Q7"
+      },
+      "stem": "A capacidade vesical média em homens adultos é:",
+      "options": [
+        {
+          "key": "A",
+          "text": "150 a 250 mL.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "200 a 250 mL.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "250 a 300 mL.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "300 a 350 mL.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "350 a 500 mL.",
+          "is_correct": true
+        }
+      ],
+      "answer": {
+        "key": "E",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "A faixa de 350 a 500 mL é a expressamente utilizada no material e no gabarito histórico. As demais opções ficam abaixo do intervalo ensinado para capacidade vesical adulta. Não confundir capacidade vesical com primeira sensação de enchimento: a primeira sensação ocorre com volume menor, enquanto a capacidade funcional se aproxima da faixa de 350–500 mL.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m1"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m1-08",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.fun.fun-13"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q8",
+        "label": "MED48 · AP2 · Q8"
+      },
+      "stem": "Paciente de 59 anos, climatério há 15 anos, disúria, polaciúria 12x, nictúria 5x e urgência com perda; US normal e cultura negativa. Diagnóstico provável:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cistite aguda.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Pielonefrite aguda.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Cólica ureteral.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Bexiga hiperativa.",
+          "is_correct": true
+        },
+        {
+          "key": "E",
+          "text": "Cólica nefrética.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "D",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Urgência é o sintoma central; frequência, nictúria e perda reforçam bexiga hiperativa. Cultura negativa e padrão persistente de urgência/frequência enfraquecem cistite bacteriana. Não há quadro sistêmico ou lombalgia febril típica de pielonefrite, nem dor cólica ou evidência de obstrução ureteral. A banca usa disúria para tentar puxar para ITU; a urgência com cultura negativa aponta para OAB.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m1"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m1-09",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.fun.fun-14"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q9",
+        "label": "MED48 · AP2 · Q9"
+      },
+      "stem": "Qual a melhor conduta para indivíduo com TRM que evoluiu com bexiga atônica (ausência de contração detrusora) no estudo urodinâmico?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fisioterapia perineal.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Bloqueadores M2 e M3.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Agonistas beta-3.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Bloqueadores alfa-1a.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Cateterismo limpo intermitente.",
+          "is_correct": true
+        }
+      ],
+      "answer": {
+        "key": "E",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Se a bexiga não contrai, a prioridade é esvaziar de forma programada; o cateterismo limpo intermitente é a estratégia central para bexiga atônica. Fisioterapia perineal não corrige a ausência de contração detrusora necessária ao esvaziamento. Antimuscarínicos reduziriam ainda mais a atividade detrusora. Beta-3 favorece relaxamento/armazenamento e não resolve detrusor atônico. Alfa-bloqueio não substitui uma estratégia de esvaziamento quando o detrusor não contrai.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m1"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m2-48",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.tra.tra-24"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.prova-parcial-ap2-antiga",
+        "page": 44,
+        "original_number": "Q48",
+        "label": "Prova parcial AP2 antiga · p.44 · Q48"
+      },
+      "stem": "Em trauma urológico, quais afirmativas estavam corretas? I. Trauma de uretra posterior pode associar-se a lesão extraperitoneal de bexiga. II. Lesões renais por arma de fogo frequentemente associam-se a lesões de outros órgãos. III. Paciente instável com hematoma retroperitoneal expansivo nunca deve ser explorado. IV. Fratura de pênis é tratada apenas com antibiótico/AINE/abstinência. V. Lesões ureterais são frequentemente iatrogênicas e podem causar fístula/hidronefrose.",
+      "options": [
+        {
+          "key": "A",
+          "text": "I, II e III.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "I, IV e V.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Todas.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "I, II e V.",
+          "is_correct": true
+        },
+        {
+          "key": "E",
+          "text": "III, IV e V.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "D",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "I é verdadeira: fratura pélvica é contexto clássico para lesão de uretra posterior e de bexiga extraperitoneal. II é verdadeira: ferimentos renais por arma de fogo frequentemente têm lesões associadas de outros órgãos. III é falsa: instabilidade com hematoma retroperitoneal expansivo pode exigir exploração. IV é falsa: fratura peniana é tipicamente cirúrgica, não apenas antibiótico/AINE/abstinência. V é verdadeira: lesão ureteral é frequentemente iatrogênica e pode evoluir com fístula ou hidronefrose. Gabarito histórico: D (I, II e V).",
+        "authorship": "ia"
+      },
+      "difficulty": 2,
+      "tags": [
+        "ap2-m2"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m2-49",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.and.and-20"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.prova-parcial-ap2-antiga",
+        "page": 45,
+        "original_number": "Q49",
+        "label": "Prova parcial AP2 antiga · p.45 · Q49"
+      },
+      "stem": "Em trauma genital, qual alternativa NÃO está correta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hematoma escrotal após contusão deve ser obrigatoriamente drenado pelo risco de abscesso.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "Ruptura testicular requer exploração, desbridamento e rafia quando viável.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "US de bolsa ajuda a diferenciar ruptura e hematoma.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Lesões penetrantes de bolsa testicular devem ser exploradas cirurgicamente.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Trauma genital exige avaliação de integridade testicular/uretral.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "A palavra “obrigatoriamente” torna a alternativa falsa. Hematomas e hematoceles não são todos manejados da mesma forma: tamanho, perfusão, evolução e suspeita de ruptura importam. Ruptura testicular confirmada ou imagem inconclusiva com suspeita exige exploração, desbridamento e rafia quando viável. Ultrassom ajuda a diferenciar ruptura e hematoma. Lesões penetrantes da bolsa são exploradas cirurgicamente. Todo trauma genital pede avaliação da integridade testicular e uretral.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m2"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m2-50",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.tra.tra-24"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q50",
+        "label": "MED48 · AP2 · Q50"
+      },
+      "stem": "Na classificação tomográfica do trauma renal, qual grau foi cobrado como eminentemente cirúrgico?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grau I.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Grau II.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Grau III.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Grau IV.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Grau V.",
+          "is_correct": true
+        }
+      ],
+      "answer": {
+        "key": "E",
+        "status": "divergente"
+      },
+      "explanation": {
+        "text": "O gabarito histórico é grau V: rim estilhaçado ou lesão hilar/pedicular grave, classicamente descrito como eminentemente cirúrgico. Preserve esse gabarito para a prova antiga. Na prática atual, estabilidade hemodinâmica, sangramento ativo e lesões associadas pesam mais do que o grau isolado; pacientes selecionados, inclusive com grau V, podem ser manejados de forma não operatória. A alternativa correta para a prova histórica continua sendo E.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "issues": [
+        {
+          "kind": "gabarito_desatualizado",
+          "note": "Gabarito histórico divergente da abordagem moderna: grau V não significa cirurgia automática. A estabilidade hemodinâmica é o critério principal; sangramento arterial em paciente estável favorece embolização seletiva.",
+          "status": "aberta"
+        }
+      ],
+      "tags": [
+        "ap2-m2"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m2-51",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.tra.tra-24"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q51",
+        "label": "MED48 · AP2 · Q51"
+      },
+      "stem": "Paciente estável após acidente motociclístico, TC compatível com trauma renal grau I. Melhor conduta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Laparotomia urgente.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "4 concentrados de hemácias e CTI.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Arteriografia/embolização.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "TC seriada a cada 72 h.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Conduta conservadora com monitorização e Hb/Ht seriados.",
+          "is_correct": true
+        }
+      ],
+      "answer": {
+        "key": "E",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Trauma renal de baixo grau em paciente hemodinamicamente estável é classicamente tratado de forma não operatória, com monitorização clínica, Hb/Ht seriados e reavaliação. Laparotomia urgente não é indicada apenas pelo grau I; transfusão maciça e CTI não são a primeira conduta para um paciente estável; arteriografia/embolização é considerada em sangramento arterial ativo, não de rotina no grau I; TC seriada a cada 72 h não é protocolo universal. A conduta conservadora é a resposta histórica e permanece alinhada à prática atual.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m2"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m2-52",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.tra.tra-25"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.prova-parcial-ap2-antiga",
+        "page": 44,
+        "original_number": "Q52",
+        "label": "Prova parcial AP2 antiga · p.44 · Q52"
+      },
+      "stem": "Lesão de uretra posterior e lesão extraperitoneal de bexiga podem compartilhar mecanismo associado a fratura pélvica.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Verdadeiro.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "Falso.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Verdadeiro. A fratura pélvica é contexto clássico para ambas as lesões. A uretra posterior (membranosa) é fixada pelo ligamento puboprostático e pode ser cisalhada pelo deslocamento da sínfise; a bexiga extraperitoneal pode romper por espículas ósseas ou aumento abrupto de pressão. Por isso, diante de fratura pélvica com uretrorragia ou hematúria, é preciso pensar nos dois diagnósticos e escolher o exame contrastado adequado antes de instrumentar a uretra às cegas.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m2"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m2-53",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.tra.tra-24"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.prova-parcial-ap2-antiga",
+        "page": 44,
+        "original_number": "Q53",
+        "label": "Prova parcial AP2 antiga · p.44 · Q53"
+      },
+      "stem": "Lesões ureterais são comumente iatrogênicas e podem evoluir com fístula urinária ou hidronefrose.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Verdadeiro.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "Falso.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Verdadeiro. A lesão ureteral é frequentemente iatrogênica, sobretudo em cirurgias pélvicas e abdominais. O diagnóstico pode ser tardio e manifestar-se com urinoma, fístula urinária, estenose ou hidronefrose. A TC urográfica e a avaliação retrógrada/anterógrada ajudam a localizar a lesão; o manejo pode incluir stent, nefrostomia ou reparo cirúrgico conforme extensão e momento. Esse conteúdo estava sub-representado no módulo anterior e agora recebe bloco próprio.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m2"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m2-54",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.tra.tra-25"
+      ],
+      "origin": {
+        "kind": "adaptada",
+        "source": "uea.uro.lista-de-revisao-ap2",
+        "page": 39,
+        "original_number": "Q15",
+        "label": "Lista de revisão AP2 · p.39 · Q15 (discursiva)"
+      },
+      "stem": "Após trauma pélvico com suspeita de lesão uretral e/ou vesical, qual é o exame inicial e qual conduta substitui o cateterismo uretral quando ele é contraindicado?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Uretrocistografia retrógrada; cistostomia suprapúbica.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "Uretrocistografia retrógrada; sondagem vesical às cegas.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Cistografia isolada; cateterismo uretral de demora.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "TC sem contraste; nefrostomia percutânea.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "US de vias urinárias; punção aspirativa do globo vesical.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "A uretrocistografia retrógrada é o exame inicial para confirmar ou afastar lesão uretral; se a uretra estiver íntegra, prossegue-se com cistografia para avaliar a bexiga. Diante de suspeita ou confirmação de lesão uretral, não se passa sonda vesical às cegas: o risco é criar falso trajeto e agravar a lesão. A descompressão da retenção é feita por cistostomia suprapúbica. A alternativa B repete o erro da sondagem cega; C inverte a sequência e instrumenta a uretra; D e E não são o padrão inicial para esse contexto.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: a sequência continua sendo uretrocistografia retrógrada primeiro e cistostomia suprapúbica quando o cateterismo uretral é contraindicado. Em lesão vesical intraperitoneal ou extraperitoneal complicada, o tratamento é cirúrgico; extraperitoneal simples pode ser manejada com sonda."
+      },
+      "difficulty": 2,
+      "tags": [
+        "ap2-m2",
+        "original-discursiva"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m3-63",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-04"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap3-2024",
+        "original_number": "Q63",
+        "label": "MED42 · AP3 2024 · Q63"
+      },
+      "stem": "Homem de 19 anos após relação sem preservativo apresenta secreção uretral purulenta, odor fétido e disúria, afebril. Melhor conduta segundo a prova?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Internar com penicilina cristalina + metronidazol.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Coletar secreção e aguardar cultura antes de tratar.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Solicitar HIV/VDRL e iniciar ceftriaxona + azitromicina.",
+          "is_correct": true
+        },
+        {
+          "key": "D",
+          "text": "Itraconazol por 10 dias.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Aciclovir/itraconazol.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "C",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "A banca valorizou abordagem sindrômica, rastreio de coinfecções e tratamento sem atraso. O quadro é de uretrite: secreção purulenta e disúria após relação sem preservativo. A conduta histórica correta é solicitar HIV/VDRL e iniciar ceftriaxona + azitromicina, cobrindo gonococo e clamídia. Internação com penicilina cristalina e metronidazol não é o esquema de uretrite não complicada; aguardar cultura atrasa tratamento; itraconazol e aciclovir não tratam uretrite bacteriana. O esquema antimicrobiano deve ser checado no protocolo vigente, mas a lógica da questão permanece.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: preserve a lógica (tratar sem atraso e rastrear coinfecções), não transforme a posologia antiga em regra universal. O PCDT-IST brasileiro publicado traz ceftriaxona 500 mg IM + azitromicina 1 g VO em dose única para gonorreia não complicada, com alternativas para clamídia."
+      },
+      "difficulty": 1,
+      "issues": [
+        {
+          "kind": "outro",
+          "note": "Semestre de origem incompleto (só o ano 2024); conferir no PDF.",
+          "status": "aberta"
+        }
+      ],
+      "tags": [
+        "ap2-m3"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m3-64",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-04"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap3-2024",
+        "original_number": "Q64",
+        "label": "MED42 · AP3 2024 · Q64"
+      },
+      "stem": "Qual exame foi cobrado como específico para diagnóstico de herpes?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Bacteriológico com corpúsculos de Gama-Migawa.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "VDRL.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "FTA-Abs.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Raspado da lesão com citodiagnóstico de Tzanck.",
+          "is_correct": true
+        },
+        {
+          "key": "E",
+          "text": "Exame direto para H. ducreyi.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "D",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "O gabarito histórico aponta o citodiagnóstico de Tzanck. Tzanck é método citológico histórico, útil para reconhecer efeito citopático viral, mas não é específico e não distingue HSV de VZV. VDRL e FTA-Abs são testes de sífilis; corpúsculos de Gama-Migawa e pesquisa de H. ducreyi pertencem a outros contextos. Em prova antiga, preserve a resposta; na leitura atual, testes moleculares/NAAT são mais específicos quando necessários.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: não usar “Tzanck específico” como verdade clínica atual. O método é citológico e não distingue HSV de VZV; PCR/NAAT é mais específico."
+      },
+      "difficulty": 1,
+      "issues": [
+        {
+          "kind": "outro",
+          "note": "Semestre de origem incompleto (só o ano 2024); conferir no PDF.",
+          "status": "aberta"
+        }
+      ],
+      "tags": [
+        "ap2-m3"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m3-65",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-04"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap3-2024",
+        "original_number": "Q65",
+        "label": "MED42 · AP3 2024 · Q65"
+      },
+      "stem": "A afirmativa “o agente etiológico da donovanose é Chlamydia trachomatis” é:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Verdadeira.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Falsa.",
+          "is_correct": true
+        }
+      ],
+      "answer": {
+        "key": "B",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Falsa. A donovanose é causada por Klebsiella granulomatis, antigo Calymmatobacterium granulomatis. Chlamydia trachomatis causa uretrite, cervicite e linfogranuloma venéreo (LGV), não donovanose. A confusão entre os agentes é a pegadinha clássica. A úlcera da donovanose costuma ser crônica, indolor, de bordas elevadas e base granulosa; o diagnóstico e o tratamento devem seguir o protocolo vigente.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "issues": [
+        {
+          "kind": "outro",
+          "note": "Semestre de origem incompleto (só o ano 2024); conferir no PDF.",
+          "status": "aberta"
+        }
+      ],
+      "tags": [
+        "ap2-m3"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m3-66",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-04"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap3-2024",
+        "original_number": "Q66",
+        "label": "MED42 · AP3 2024 · Q66"
+      },
+      "stem": "Tratamento da uretrite por Chlamydia trachomatis pode incluir doxiciclina ou azitromicina, conforme contexto/protocolo.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Verdadeiro.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "Falso.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Verdadeiro. O ponto cobrado é a associação agente-tratamento: clamídia pode ser tratada com doxiciclina ou azitromicina, conforme contexto clínico e protocolo. A escolha e o esquema dependem de gestação, adesão, disponibilidade e diretriz local. Não se deve esquecer o rastreio de coinfecções e o tratamento de parceiros. Em uretrite, a cobertura empírica frequentemente inclui gonococo e clamídia.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "issues": [
+        {
+          "kind": "outro",
+          "note": "Semestre de origem incompleto (só o ano 2024); conferir no PDF.",
+          "status": "aberta"
+        }
+      ],
+      "tags": [
+        "ap2-m3"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m3-67",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-04"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.ap3-urologia-2022-2",
+        "original_number": "Q67",
+        "label": "AP3 Urologia 2022.2 · Q67"
+      },
+      "stem": "Quais são testes treponêmicos?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FTA-Abs, TRUST e ELISA.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "VDRL, RPR e TRUST.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "FTA-Abs, teste rápido e ELISA treponêmico.",
+          "is_correct": true
+        },
+        {
+          "key": "D",
+          "text": "VDRL, TRUST e FTA-Abs.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "FTA-Abs, teste rápido e USR.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "C",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Testes treponêmicos detectam anticorpos específicos contra Treponema pallidum: FTA-Abs, teste rápido treponêmico e ELISA treponêmico. TRUST, VDRL, RPR e USR são não treponêmicos. A alternativa A mistura treponêmico com não treponêmicos; B e D são conjuntos de não treponêmicos ou mistos; E inclui USR, que é não treponêmico. A distinção entre os dois grupos é o núcleo da questão.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m3"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m3-68",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-04"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.ap3-urologia-2022-2",
+        "original_number": "Q68",
+        "label": "AP3 Urologia 2022.2 · Q68"
+      },
+      "stem": "Na abordagem sindrômica de úlceras genitais e corrimentos, quais sorologias a prova recomendou solicitar?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HIV, sífilis, hepatite B e herpes.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "HIV, sífilis, hepatite B e HPV.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Sífilis, hepatite B e herpes.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "HIV, sífilis, hepatites B e C.",
+          "is_correct": true
+        },
+        {
+          "key": "E",
+          "text": "Sífilis, hepatite B e PCR para donovanose.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "D",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "O gabarito do formulário é HIV, sífilis e hepatites B e C. A questão enfatiza o rastreio de coinfecções, não apenas o agente responsável pela síndrome atual. Herpes e HPV não são rastreados por sorologia de rotina nesse contexto; PCR para donovanose não é o painel sindrômico padrão. A abordagem sindrômica inclui testagem de HIV, sífilis e hepatites, além de orientação e tratamento de parceiros.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m3"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m3-69",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-04"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.ap3-urologia-2022-2",
+        "original_number": "Q69",
+        "label": "AP3 Urologia 2022.2 · Q69"
+      },
+      "stem": "Quais são testes não treponêmicos?",
+      "options": [
+        {
+          "key": "A",
+          "text": "FTA-Abs, TRUST e ELISA.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "VDRL, RPR e TRUST.",
+          "is_correct": true
+        },
+        {
+          "key": "C",
+          "text": "FTA-Abs, teste rápido e ELISA.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "VDRL, TRUST e FTA-Abs.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "TRUST, teste rápido e USR.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "B",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "VDRL, RPR e TRUST formam o trio clássico de testes não treponêmicos. Eles medem anticorpos contra lipídios e são usados para avaliar atividade e resposta ao tratamento por meio dos títulos. FTA-Abs, teste rápido treponêmico e ELISA treponêmico são específicos contra T. pallidum e geralmente permanecem reagentes. A alternativa E mistura TRUST e USR (não treponêmicos) com teste rápido (treponêmico).",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m3"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m3-70",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-04"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.ap3-urologia-2022-2",
+        "original_number": "Q70",
+        "label": "AP3 Urologia 2022.2 · Q70"
+      },
+      "stem": "Homem de 26 anos com sífilis primária, sem alergias. Tratamento cobrado:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ceftriaxona 2 g EV dose única.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Penicilina cristalina EV por 4 dias.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Penicilina benzatina 2,4 milhões UI IM, dose única.",
+          "is_correct": true
+        },
+        {
+          "key": "D",
+          "text": "Doxiciclina 100 mg 12/12 h por 7 dias.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Penicilina benzatina EV.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "C",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Sífilis recente (primária, secundária ou latente recente) é tratada com penicilina benzatina 2,4 milhões UI IM, dose única. A via EV é pegadinha: benzatina é formulação intramuscular. Ceftriaxona e doxiciclina são alternativas em situações específicas, mas não o esquema cobrado para sífilis primária sem alergia. Penicilina cristalina EV por 4 dias não é o tratamento padrão de sífilis primária. A resposta histórica permanece alinhada ao protocolo brasileiro para sífilis recente.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m3"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m3-71",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-04"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.prova-final-discursiva-antiga",
+        "page": 90,
+        "original_number": "Q71",
+        "label": "Prova final/discursiva antiga · p.90 · Q71"
+      },
+      "stem": "Qual o agente etiológico da donovanose?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Klebsiella/Calymmatobacterium granulomatis.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "Haemophilus ducreyi.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Chlamydia trachomatis.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Treponema pallidum.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "HSV-2.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Donovanose é causada por Klebsiella granulomatis, também conhecida pela nomenclatura antiga Calymmatobacterium granulomatis. Haemophilus ducreyi causa cancro mole; Chlamydia trachomatis causa uretrite, cervicite e LGV; Treponema pallidum causa sífilis; HSV-2 causa herpes genital. A questão é direta e recorrente; o banco usa também a nomenclatura antiga para reconhecer a linguagem da prova.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m3"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-54",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.and.and-20"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap2-2024",
+        "original_number": "Q54",
+        "label": "MED42 · AP2 2024 · Q54"
+      },
+      "stem": "Sobre o sinal de Prehn, assinale a correta:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Na orquiepididimite há aumento da dor ao elevar o testículo.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Na torção há alívio típico da dor com elevação.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Na orquiepididimite pode haver alívio da dor com elevação.",
+          "is_correct": true
+        },
+        {
+          "key": "D",
+          "text": "Na torção sempre há aumento da dor com elevação.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "O sinal é patognomônico de torção.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "C",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "O sinal de Prehn é a possibilidade de alívio da dor com a elevação do testículo, historicamente descrita na orquiepididimite. É pista inespecífica e não pode excluir torção. Não há “sempre” nem “patognomônico” em escroto agudo: a decisão em suspeita alta é cirúrgica, independentemente do Prehn. A alternativa C é a formulação correta; as demais exageram ou invertem o sinal.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: Prehn é pista histórica e inespecífica. A EAU reforça que fluxo arterial persistente no Doppler não exclui torção; não atrase a cirurgia por achados tranquilizadores isolados."
+      },
+      "difficulty": 1,
+      "issues": [
+        {
+          "kind": "outro",
+          "note": "Semestre de origem incompleto (só o ano 2024); conferir no PDF.",
+          "status": "aberta"
+        }
+      ],
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-55",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.fun.fun-14"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap2-2024",
+        "original_number": "Q55",
+        "label": "MED42 · AP2 2024 · Q55"
+      },
+      "stem": "Homem de 65 anos, anúria há 8 h, jato fraco, intermitência, noctúria e globo vesical doloroso. Diagnóstico e urgência?",
+      "options": [
+        {
+          "key": "A",
+          "text": "HPB; RTU imediata.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Cólica; sondagem.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Retenção urinária aguda; sondagem vesical.",
+          "is_correct": true
+        },
+        {
+          "key": "D",
+          "text": "IAM; trombólise.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Torção; antibiótico.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "C",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "O quadro é retenção urinária aguda: incapacidade de urinar, globo vesical doloroso e anúria. A primeira conduta é descomprimir a bexiga, classicamente com sondagem vesical, se não houver contraindicação. A causa prostática (HPB) é investigada depois; RTU imediata não é a prioridade. Não é cólica, IAM ou torção. Resolva primeiro a emergência e depois trate a etiologia.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "issues": [
+        {
+          "kind": "outro",
+          "note": "Semestre de origem incompleto (só o ano 2024); conferir no PDF.",
+          "status": "aberta"
+        }
+      ],
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-56",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.lit.lit-09"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap2-2024",
+        "original_number": "Q56",
+        "label": "MED42 · AP2 2024 · Q56"
+      },
+      "stem": "Mulher de 25 anos, dor lombar súbita intensa irradiando para fossa ilíaca e grandes lábios, agitada e sudorética. Diagnóstico e tratamento cobrado?",
+      "options": [
+        {
+          "key": "A",
+          "text": "IAM; trombólise.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Pielonefrite; antibiótico.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Cólica biliar; cirurgia.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Cólica nefrética; analgesia e desobstrução quando indicada.",
+          "is_correct": true
+        },
+        {
+          "key": "E",
+          "text": "Cólica nefrética; antibiótico isolado.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "D",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "A irradiação para genitália e a inquietação são pistas clássicas de cólica ureteral. O tratamento inicial é analgesia; a desobstrução é indicada conforme complicações (infecção, anúria, rim único, obstrução bilateral, dor refratária). Antibiótico isolado não trata cólica não infectada. IAM e cólica biliar têm apresentações diferentes; pielonefrite costuma cursar com febre e sintomas sistêmicos. A resposta histórica é D.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "issues": [
+        {
+          "kind": "outro",
+          "note": "Semestre de origem incompleto (só o ano 2024); conferir no PDF.",
+          "status": "aberta"
+        }
+      ],
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-57",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.and.and-20"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q57",
+        "label": "MED48 · AP2 · Q57"
+      },
+      "stem": "Jovem de 22 anos com dor testicular súbita intensa, náuseas/vômitos, testículo elevado e reflexo cremastérico abolido. Diagnóstico?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Orquiepididimite.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Abscesso testicular.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Torção testicular.",
+          "is_correct": true
+        },
+        {
+          "key": "D",
+          "text": "Fournier.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Cólica nefrética.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "C",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "O caso é clássico de escroto agudo isquêmico: dor súbita, náuseas/vômitos, testículo elevado e reflexo cremastérico abolido. A hipótese é torção testicular, emergência cirúrgica. Orquiepididimite costuma ter início mais progressivo, febre e sintomas urinários; abscesso tem flutuação/sinais locais; Fournier é infecção necrosante com dor desproporcional e crepitação; cólica nefrética irradia para flanco/groin, mas não explica o testículo elevado e o cremastérico abolido.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-58",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.and.and-20"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q58",
+        "label": "MED48 · AP2 · Q58"
+      },
+      "stem": "No contexto de torção, qual sinal/manobra foi lembrado como auxiliar no exame físico?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Mattox.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Cattell.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Prehn.",
+          "is_correct": true
+        },
+        {
+          "key": "D",
+          "text": "Courvoisier.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Pringle.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "C",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Prehn é a manobra escrotal lembrada no contexto de dor testicular: elevação do testículo com possível alívio na orquiepididimite. As demais manobras pertencem a outros contextos cirúrgicos: Mattox e Cattell são manobras de exame abdominal/renal; Courvoisier é sinal de vesícula; Pringle é manobra de compressão do pedículo hepático. Prehn é auxiliar, mas não patognomônico e não exclui torção.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-59",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.and.and-20"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q59",
+        "label": "MED48 · AP2 · Q59"
+      },
+      "stem": "Após início de torção testicular, qual janela foi cobrada como ideal para alta taxa de preservação?",
+      "options": [
+        {
+          "key": "A",
+          "text": "6 h.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "12 h.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "24 h.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "48 h.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "72 h.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "A prova cobrou 6 horas como janela ideal para alta taxa de preservação. O conceito atual continua sendo intervenção o mais precoce possível; a janela crítica aproximada é de 4–6 horas. Após 12 horas, a chance de salvamento cai muito. Quanto maior o tempo de isquemia, maior o risco de necrose e orquiectomia. Na suspeita alta, não espere exames que atrasem a exploração cirúrgica.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: a janela crítica de maior salvamento é aproximadamente 4–6 h. O gabarito histórico de 6 h permanece compatível, mas a conduta atual é operar o mais cedo possível."
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-60",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.inf.inf-06"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q60",
+        "label": "MED48 · AP2 · Q60"
+      },
+      "stem": "Jovem de 19 anos com dor testicular progressiva, disúria, polaciúria, febre baixa e secreção uretral após coito desprotegido. Diagnóstico e conduta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Torção; cirurgia.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Orquiepididimite; cirurgia.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Hérnia estrangulada; cirurgia.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Varicocele; cirurgia.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Orquiepididimite; antibioticoterapia específica + suporte.",
+          "is_correct": true
+        }
+      ],
+      "answer": {
+        "key": "E",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Evolução progressiva + sintomas urinários + secreção uretral após relação desprotegida favorecem orquiepididimite infecciosa. O tratamento é antimicrobiano específico conforme etiologia (IST versus entérica) + suporte, além de rastreio de IST e tratamento de parceiros. Torção tem início súbito e é cirúrgica; hérnia estrangulada cursa com massa dolorosa e sinais obstrutivos; varicocele costuma ser indolor e não cursa com febre/secreção. A resposta é E.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-61",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.and.and-22"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q61",
+        "label": "MED48 · AP2 · Q61"
+      },
+      "stem": "Adolescente com anemia falciforme e ereção persistente, dolorosa > 6 h sem estímulo sexual. Diagnóstico?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Anemia falciforme; priapismo de baixo fluxo.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "Anemia falciforme; alto fluxo.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Anemia ferropriva; baixo fluxo.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Anemia ferropriva; alto fluxo.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "Anemia falciforme; alto fluxo com CO2 elevado.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Dor e anemia falciforme apontam para priapismo de baixo fluxo/isquêmico, a forma emergencial. A falciforme é causa clássica por falha do esvaziamento venoso e trombose nos corpos cavernosos. Priapismo de alto fluxo costuma ser indolor e relacionado a trauma/lesão arterial. Anemia ferropriva não é o contexto. A conduta atual é aspirar/irrigar e usar fenilefrina intracavernosa precocemente, escalonando para shunt se necessário.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: priapismo isquêmico > 4 h é emergência; a aula antiga usava > 6–8 h. A conduta é aspiração/irrigação + fenilefrina intracavernosa, com shunt se falhar."
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-62",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.ped.ped-27"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med48-ap2",
+        "original_number": "Q62",
+        "label": "MED48 · AP2 · Q62"
+      },
+      "stem": "Criança de 10 anos, após retração do prepúcio, desenvolve anel constritivo no sulco balanoprepucial, edema e impossibilidade de reduzir o prepúcio. Diagnóstico?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fimose infectada.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Balanopostite.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Escroto agudo.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Parafimose.",
+          "is_correct": true
+        },
+        {
+          "key": "E",
+          "text": "Priapismo.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "D",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "Parafimose é o prepúcio retraído que fica preso atrás da glande, com anel constritivo e edema, impossibilitando a redução. Fimose é dificuldade de retrair o prepúcio; balanopostite é inflamação da glande/prepúcio; escroto agudo é dor testicular; priapismo é ereção prolongada. O tratamento inicial é reduzir o edema e reposicionar o prepúcio; se falhar, dorsal slit/cirurgia. A diferença entre fimose e parafimose é o ponto de prova.",
+        "authorship": "ia"
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-63",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.and.and-22"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap2-2024-2",
+        "page": 27,
+        "original_number": "Q8",
+        "label": "MED42 · AP2 2024.2 · lista p.27 · Q8"
+      },
+      "stem": "São características do priapismo de baixo fluxo, EXCETO:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pode ser causado pelo uso de drogas ilícitas.",
+          "is_correct": false
+        },
+        {
+          "key": "B",
+          "text": "Na gasometria, apresenta padrão de PO2 elevado.",
+          "is_correct": true
+        },
+        {
+          "key": "C",
+          "text": "Tem como uma de suas causas a anemia falciforme.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "O tratamento deve ser realizado em até 6 horas para evitar necrose dos corpos cavernosos.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "O tratamento é baseado no uso de vasoconstritores intracavernosos.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "B",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "O priapismo de baixo fluxo é veno-oclusivo e cursa com hipóxia e acidose, portanto a gasometria mostra PO2 baixo (clássico < 40 mmHg), não elevado. Drogas ilícitas, anemia falciforme e outros estados de estase venosa são causas; a intervenção precoce é fundamental, e vasoconstritores intracavernosos (fenilefrina/epinefrina) fazem parte do tratamento. PO2 elevado (> 80 mmHg) orienta para priapismo de alto fluxo/arterial. A diretriz atual trata > 4 h como emergência, mas o gabarito histórico preserva a janela de 6 h.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: priapismo isquêmico > 4 h já é emergência; a aula antiga usa > 6–8 h. A gasometria ajuda a distinguir: PO2 < 40 mmHg = baixo fluxo; PO2 > 80 mmHg = alto fluxo."
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    },
+    {
+      "id": "urologia.ap2-m4-64",
+      "version": 1,
+      "subject": "urologia",
+      "type": "objetiva",
+      "topics": [
+        "urologia.and.and-20"
+      ],
+      "origin": {
+        "kind": "historica",
+        "source": "uea.uro.med42-ap2-2024-2",
+        "page": 27,
+        "original_number": "Q9",
+        "label": "MED42 · AP2 2024.2 · lista p.27 · Q9"
+      },
+      "stem": "Em relação à torção testicular, qual afirmativa está correta?",
+      "options": [
+        {
+          "key": "A",
+          "text": "O diagnóstico é clínico e pode ser confirmado pela USG com Doppler.",
+          "is_correct": true
+        },
+        {
+          "key": "B",
+          "text": "O tratamento é conservador na maioria dos casos.",
+          "is_correct": false
+        },
+        {
+          "key": "C",
+          "text": "Ocorre por alteração vascular primária dos testículos.",
+          "is_correct": false
+        },
+        {
+          "key": "D",
+          "text": "Tem como diagnóstico diferencial a ureterolitíase proximal.",
+          "is_correct": false
+        },
+        {
+          "key": "E",
+          "text": "O sinal de Prehn é a horizontalização do testículo acometido.",
+          "is_correct": false
+        }
+      ],
+      "answer": {
+        "key": "A",
+        "status": "oficial"
+      },
+      "explanation": {
+        "text": "A torção é diagnóstico clínico e a USG com Doppler ajuda a confirmar, mostrando redução ou ausência de fluxo; porém fluxo normal ou aumentado não exclui torção e não deve atrasar a cirurgia. O tratamento é cirúrgico na maioria dos casos, com destorção e orquidopexia bilateral; não é conservador. A torção decorre de rotação inadequada do testículo/funículo, não de uma alteração vascular primária. Ureterolitíase proximal pode simular dor lombar/inguinal, mas não é o diferencial principal do escroto agudo. Prehn é a elevação do testículo com alívio na orquiepididimite; horizontalização é o sinal de Angell.",
+        "authorship": "ia",
+        "update_note": "Atualização 2026: o Doppler é auxiliar, não obrigatório nem definitivo. Em suspeita clínica alta, a exploração cirúrgica não deve esperar imagem."
+      },
+      "difficulty": 1,
+      "tags": [
+        "ap2-m4"
+      ],
+      "status": "revisada"
+    }
+  ]
+}
